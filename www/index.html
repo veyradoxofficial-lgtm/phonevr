@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="color-scheme" content="dark"><title>VisionVR</title>
+<meta name="color-scheme" content="dark"><title>NovaVR</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--blue:#0082fb;--cyan:#5ee7ff;--beam:#ffffff;--glass:rgba(10,16,28,.62);--glass2:rgba(16,26,44,.82);--line:rgba(255,255,255,.22);--txt:#f2f6ff;--dim:#aeb9cc;--gold:#ffd166;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}
@@ -74,18 +74,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
 .tgl.on{background:var(--blue)}.tgl.on:after{left:25px}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
 .kv span{color:var(--dim)}
-/* ---------- buddy: cape penguin (image) ---------- */
+/* ---------- buddy: REAL 3D penguin (GLB, rendered live on canvas) ---------- */
 #buddy{position:absolute;z-index:55;width:118px;pointer-events:auto;transform-origin:50% 100%;will-change:transform,left,top}
-#buddy img{width:118px;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));transition:transform .18s}
-#buddy.bob img{animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-#buddy.blink img{animation:blinkA .16s ease-in-out}
-@keyframes blinkA{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.12)}}
-#buddy.sit img{transform:scaleX(-1) rotate(-4deg)}
-#buddy.flail img{animation:flail .5s ease-in-out infinite}
-@keyframes flail{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-9px)}}
-#buddy.waddle img{animation:wad 0.55s ease-in-out infinite}
-@keyframes wad{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-4px)}}
+#buddyCv{width:118px;height:140px;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 #bubble{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#fff;color:#10233d;padding:9px 13px;border-radius:16px;font-size:13.5px;font-weight:600;max-width:220px;text-align:center;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #bubble:after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#fff;border-bottom:0}
 #bubble.show{display:block}
@@ -112,14 +103,37 @@ input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
 .swatch{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
 .swatch.on{border-color:#fff}
 /* ---------- start / cardboard ---------- */
-#start{position:absolute;inset:0;z-index:90;display:grid;place-items:center;background:rgba(4,8,16,.82);backdrop-filter:blur(8px)}
-#start .card{width:min(480px,92vw);max-height:92vh;overflow:auto;background:var(--glass2);border:1px solid var(--line);border-radius:26px;padding:26px;text-align:center}
-#start h1{font-size:44px;margin:8px 0 4px}#start h1 span{color:var(--cyan)}
-#start .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-#startErr{color:#ffb3b3;font-size:13px;margin-top:12px;min-height:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
-.chip{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)}
-#startLogo{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+/* ---------- NovaVR home: 3 sections, app opens straight here (portrait) ---------- */
+#home{position:absolute;inset:0;z-index:88;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(5,10,22,.86),rgba(5,10,22,.95));backdrop-filter:blur(10px);padding:20px;overflow:auto}
+body[data-view="home"] #home{display:flex}
+body[data-view="home"] #hud{display:none}
+.homeInner{width:min(520px,94vw);text-align:center}
+.homeLogo{width:84px;height:84px;margin:0 auto;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.homeInner h1{font-size:46px;margin:10px 0 2px;letter-spacing:.5px}
+.homeInner h1 span{color:var(--cyan)}
+.homeTag{color:var(--dim);font-size:14.5px;margin:0 0 18px}
+.homeGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.homeCard{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:22px;padding:18px 8px 16px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px}
+.homeCard:active{transform:scale(.97)}
+.homeCard .hc-ico{font-size:34px}
+.homeCard b{font-size:16px}
+.homeCard span:last-child{font-size:12px;color:var(--dim);line-height:1.35}
+.homeCard.vr{border-color:rgba(94,231,255,.75);background:linear-gradient(180deg,rgba(0,130,251,.28),rgba(94,231,255,.10));box-shadow:0 0 0 1px rgba(94,231,255,.35),0 14px 34px rgba(0,130,251,.35)}
+.homeStatus{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.homeFoot{color:var(--dim);font-size:12px;margin-top:14px}
+/* camera prompt (inside AR view, below panels) */
+#camPrompt{position:absolute;inset:0;z-index:75;display:none;place-items:center;background:rgba(4,8,16,.72);backdrop-filter:blur(6px)}
+#camPrompt.show{display:grid}
+#camPrompt .card{width:min(440px,92vw);background:var(--glass2);border:1px solid var(--line);border-radius:26px;padding:26px;text-align:center}
+#camPrompt .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#camErr{color:#ffb3b3;font-size:13px;margin-top:12px;min-height:18px}
+/* window rotate handle (bottom-left corner grip) */
+.rotate{position:absolute;left:2px;bottom:2px;width:36px;height:36px;display:grid;place-items:center;cursor:grab;z-index:3;touch-action:none;font-size:19px;color:rgba(255,255,255,.75)}
+.mirrorNote{position:absolute;inset:46px 0 0;display:grid;place-items:center;background:#0a1424;color:var(--dim);font-size:14px}
+.dockbtn.draw-on{background:var(--cyan);border-color:var(--cyan);color:#06222e}
+/* CSS-rotate fallback when the screen-orientation lock is unavailable */
+body.vr-rotated #stage{width:100vh;height:100vw;left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%) rotate(90deg)}
+body.vr-rotated #cbBar{bottom:auto;top:14px}
 #mirror{position:fixed;top:0;right:0;width:50%;height:100%;overflow:hidden;display:none;background:#0a1424;z-index:1}
 body.cardboard #mirror{display:block}
 body.cardboard #dock,body.cardboard #status{font-size:1.1em}
@@ -145,7 +159,7 @@ body.cardboard #cbBar{display:flex}
 #labInfo{position:absolute;top:8px;left:8px;right:8px;z-index:2;background:rgba(6,12,24,.85);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;display:none}
 #labInfo b{font-size:14px}
 </style></head>
-<body>
+<body data-view="home">
 <div id="stage">
 <svg id="room" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="1200" height="800" fill="#0b1626"/><rect y="560" width="1200" height="240" fill="#081120"/>
@@ -158,17 +172,17 @@ body.cardboard #cbBar{display:flex}
 <canvas id="drawCv"></canvas>
 <div id="windows"></div><div id="stickies"></div>
 <div id="cushion" title="Buddy's cushion — drag it anywhere, tap it and buddy sits facing the video"><div class="cloud"></div><div class="face">• ᴗ •</div></div>
-<div id="buddy"><div id="bubble"></div><img id="buddyImg" src="buddy.png" alt="VisionVR buddy — cape penguin"><div id="buddyShadow"></div></div>
+<div id="buddy"><div id="bubble"></div><canvas id="buddyCv" width="236" height="280"></canvas><div id="buddyShadow"></div></div>
 <canvas id="beamCv"></canvas>
 <div id="hud">
-<div id="status"><b>VisionVR</b><span class="pill" id="trackState">Tracking: loading…</span><span class="pill" id="handState">Hand: —</span><span class="sp"></span>
+<div id="status"><b>NovaVR</b><span class="pill" id="trackState">Tracking: loading…</span><span class="pill" id="handState">Hand: —</span><span class="pill" id="camState">Camera: off</span><span class="sp"></span><button class="pill" id="homeBtn" style="cursor:pointer">⌂ Home</button>
 <span class="pill" id="fps">— fps</span><span class="pill" id="statusClock">--:--</span></div>
 <div id="toast" role="status"></div><div id="hint">Show your hand to continue</div>
 <div id="drawBar"><span id="drawBadge">Drawing</span><span id="swatches"></span><button class="btn" id="drawUndo">Undo</button><button class="btn" id="drawErase">Eraser</button><button class="btn" id="drawClear">Clear</button><button class="iconbtn" id="drawClose" aria-label="Close drawing" title="Close drawing" style="width:44px;height:44px;font-size:20px">✕</button></div>
 <nav id="dock" aria-label="Apps"></nav>
 <div id="menu" role="menu"><button class="iconbtn" id="menuClose" aria-label="Close menu" style="position:absolute;top:10px;right:10px">✕</button><h3 id="menuTitle" style="padding-right:44px">Menu — point &amp; pinch</h3><div id="menuGrid"></div><div id="menuActions"></div></div>
 <div class="panel" id="addPanel"><button class="iconbtn x" data-close="addPanel" aria-label="Close">✕</button>
-<h3>Add any app</h3><p class="muted">Pick from the library, or paste any website URL — it opens as a floating window inside VisionVR.</p>
+<h3>Add any app</h3><p class="muted">Pick from the library, or paste any website URL — it opens as a floating window inside NovaVR.</p>
 <div class="lib" id="libGrid"></div>
 <input type="url" id="addUrl" placeholder="https://example.com" autocomplete="off">
 <p style="margin:12px 0 0"><button class="btn primary" id="addUrlBtn" style="width:100%">Add this app</button></p>
@@ -178,11 +192,11 @@ body.cardboard #cbBar{display:flex}
 <li>Camera on: the penguin buddy waves hello, waddles around, keeps expressing.</li>
 <li>White beam from your index finger — point, pinch to tap, hold to grab.</li>
 <li>Close your fist for a second — the menu pops up right by your hand.</li>
-<li>Two hands pinching apart zooms any window; push/pull moves it nearer or farther.</li>
+<li>Two hands pinching apart zooms any window; push/pull moves it nearer or farther; twist both hands to rotate it.</li>
 <li>Say “Hey buddy, open YouTube” — or beam + pinch the window. Buddy sits and watches with you.</li>
 <li>Open palm — menu on your palm. Tap 3D Lab, spin the solar system.</li>
 <li>Add App — add any site, scroll it with a content-grab.</li>
-<li>Cardboard mode, phone in the viewer, turn your head — view follows.</li></ol>
+<li>VR Preview (middle card on Home): stereo view, phone rotates to landscape, turn your head — view follows.</li></ol>
 <button class="btn primary" data-close="demoTips">Got it</button></div>
 <div class="panel" id="gestPanel"><button class="iconbtn x" data-close="gestPanel" aria-label="Close">✕</button>
 <h3>Gestures Guide</h3><p class="muted">What each hand pose does. You can also make your own shortcut: pick a gesture, pick what it should do.</p>
@@ -204,10 +218,10 @@ body.cardboard #cbBar{display:flex}
 <h3>Allowed Apps</h3><p class="muted">Turn apps off and they disappear from the menu, dock and Add-App library until you allow them again.</p>
 <div id="allowedList"></div></div>
 <div class="panel" id="aboutPanel"><button class="iconbtn x" data-close="aboutPanel" aria-label="Close">✕</button>
-<h3>About VisionVR</h3>
-<p class="muted">VisionVR turns your phone into VR glasses — floating windows, a hand beam, and a buddy, with no headset and no controllers.</p>
-<p class="muted"><b>About the buddy:</b> the cape penguin you see is the image version for now — cute and alive, but not a real 3D model yet. The real 3D penguin (GLB) is still being made and will replace it in a later update.</p>
-<p class="muted">Version 1.2 • Camera 640×480 • Hand tracking on-device, nothing is uploaded • Signed release build.</p>
+<h3>About NovaVR</h3>
+<p class="muted">NovaVR turns your phone into VR glasses — floating windows, a hand beam, and a buddy, with no headset and no controllers.</p>
+<p class="muted"><b>About the buddy:</b> a real 3D penguin (GLB, CC0), rendered live in 3D — it waddles, waves, sits on its cushion and watches with you. No image, no code shapes.</p>
+<p class="muted">Version 1.3 • Camera 640×480 • Hand tracking on-device, nothing is uploaded • Signed release build.</p>
 <button class="btn" id="aboutDemo">Show demo tips</button></div>
 <div class="panel" id="voicePanel"><button class="iconbtn x" data-close="voicePanel" aria-label="Close">✕</button>
 <h3>Talk to your buddy</h3>
@@ -220,20 +234,30 @@ body.cardboard #cbBar{display:flex}
 <button class="iconbtn" id="kbdMode" aria-label="Symbols">123</button><button class="iconbtn" id="kbdClose" aria-label="Close keyboard">✕</button></div>
 <div id="kbdKeys"></div></div>
 </div>
-<div id="start"><div class="card">
-<img id="startLogo" src="buddy.png" alt="VisionVR">
-<h1>Vision<span>VR</span></h1>
-<p>Meta-style AR workspace from just your phone. No headset, no controllers — your bare hand shoots a white beam, pinch to tap, hold to grab, close your fist for the menu. Works in a cheap cardboard viewer too.</p>
-<div class="row"><button class="btn primary" id="startCam" style="font-size:16px;padding:13px 24px">Start camera</button>
-<button class="btn" id="startDemo" style="font-size:16px;padding:13px 24px">Try without camera</button></div>
-<div id="startErr"></div>
-<div class="chips"><span class="chip">White beam</span><span class="chip">Hand skeleton</span><span class="chip">2-hand zoom</span><span class="chip">3D Lab</span><span class="chip">Air drawing</span><span class="chip">Voice buddy</span><span class="chip">Cape penguin</span><span class="chip">Cardboard mode</span></div>
+<div id="camPrompt"><div class="card">
+<h2>Start the camera</h2>
+<p class="muted">Hand tracking needs the camera. Everything also works by touch without it.</p>
+<div class="row"><button class="btn primary" id="camStart" style="font-size:16px;padding:13px 24px">Start camera</button>
+<button class="btn" id="camSkip" style="font-size:16px;padding:13px 24px">Continue without camera</button></div>
+<div id="camErr"></div>
 <p class="muted" style="margin-top:16px">Camera + mic only — no location, contacts or storage. Hand tracking runs on your phone, nothing is uploaded. Good light = best tracking.</p>
 </div></div>
 </div>
+<div id="home"><div class="homeInner">
+<svg class="homeLogo" viewBox="0 0 512 512" aria-label="NovaVR logo"><defs><linearGradient id="nbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1330"/><stop offset=".55" stop-color="#1b2a6b"/><stop offset="1" stop-color="#0e5aa8"/></linearGradient></defs><rect x="8" y="8" width="496" height="496" rx="112" fill="url(#nbg)"/><polygon points="118,362 118,150 172,150 340,310 340,150 394,150 394,362 340,362 172,202 172,362" fill="#ffffff"/><polygon points="392,92 402,118 428,128 402,138 392,164 382,138 356,128 382,118" fill="#5ee7ff"/></svg>
+<h1>Nova<span>VR</span></h1>
+<p class="homeTag">Your phone is the headset. No controllers — just your hands.</p>
+<div class="homeGrid">
+<button class="homeCard" id="homeAR"><span class="hc-ico">🖐️</span><b>AR Mode</b><span>Camera + floating windows, hand tracking</span></button>
+<button class="homeCard vr" id="homeVR"><span class="hc-ico">🥽</span><b>VR Preview</b><span>Stereo view — phone rotates to landscape</span></button>
+<button class="homeCard" id="homeDash"><span class="hc-ico">▦</span><b>Dashboard</b><span>Windows, tracking, FPS, buddy</span></button>
+</div>
+<div class="homeStatus"><span class="pill" id="homeTrack">Tracking: loading…</span><span class="pill" id="homeNet">Net: checking…</span></div>
+<p class="homeFoot">NovaVR 1.3 • Hand tracking on-device • Camera + mic only</p>
+</div></div>
 <div id="mirror" aria-hidden="true"></div>
 <div id="cbBar"><span>Cardboard</span><label>IPD <input type="range" id="ipd" min="-40" max="40" value="0"></label>
-<button class="btn" id="cbExit">Exit</button></div>
+<button class="btn" id="cbExit">Exit VR</button></div>
 <script src="vendor/three.min.js"></script>
 <script>
 "use strict";
@@ -246,7 +270,7 @@ const store={
   set(k,v){try{localStorage.setItem("vvr5_"+k,JSON.stringify(v))}catch(e){}}
 };
 /* ---------- state ---------- */
-const S={started:false,camera:false,draw:false,erase:false,beamOn:true,muted:false,voice:false,
+const S={view:"home",started:false,camera:false,draw:false,erase:false,beamOn:true,muted:false,voice:false,
 cardboard:false,z:20,focused:null,customApps:store.get("customApps",[]),scenes:store.get("scenes",{}),
 shortcuts:store.get("shortcuts",[]),allowed:store.get("allowed",null),startedAt:Date.now()};
 const wins=new Map();let winSeq=0;
@@ -254,21 +278,36 @@ const cursor={x:innerWidth/2,y:innerHeight/2,tx:innerWidth/2,ty:innerHeight/2,ox
 let palmPos=null, detHands=[], detTs=0, trackState="loading";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let trackStage="loading",trackError="",videoEl=null,detectErrShown=false;
+let camStateTxt="off",netOnline=null,netLast="not checked yet",dashTestOut="";
+window.__novaBuddyState={seated:false,watching:false,waddle:false,flail:false,bob:false,waveUntil:0,tilt:0,mood:"happy",pulse:0};
 function shortErr(e){const m=(e&&(e.message||e))||"unknown error";return String(m).split("\n")[0].slice(0,90)}
 function setTrack(state,txt){trackState=state;trackStage=txt||("Tracking: "+state);
   const el=$("#trackState");el.textContent=trackStage;el.title=trackError?("Last error: "+trackError):"";
-  el.classList.toggle("on",state==="ready");el.classList.toggle("warn",state==="loading")}
+  el.classList.toggle("on",state==="ready");el.classList.toggle("warn",state==="loading");
+  const h=$("#homeTrack");if(h)h.textContent=trackStage}
+function setCam(txt){camStateTxt=txt;const el=$("#camState");if(el){el.textContent="Camera: "+txt;
+  el.classList.toggle("on",/ready|on/.test(txt));el.classList.toggle("warn",/starting|off/.test(txt))}}
+async function checkNet(){
+  const set=(on,msg)=>{netOnline=on;netLast=msg||"";
+    const h=$("#homeNet");if(h){h.textContent=on?"Net: online":"Net: OFFLINE";h.classList.toggle("warn",!on);h.classList.toggle("on",!!on)}};
+  try{
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);
+    await fetch("https://cdn.jsdelivr.net/npm/three@0.187.0/package.json",{method:"GET",mode:"cors",cache:"no-store",signal:ctl.signal});
+    clearTimeout(t);set(true,"");return true;
+  }catch(e){set(false,shortErr(e));return false}
+}
+addEventListener("online",()=>checkNet());addEventListener("offline",()=>checkNet());
 /* ---------- apps registry ---------- */
 const sceneSVG=(a,b,c)=>`<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="${a}"/><circle cx="235" cy="48" r="26" fill="${c}"/><path d="M0 190 L90 80 L160 150 L220 70 L300 190Z" fill="${b}"/><path d="M0 190 L70 120 L150 175 L230 115 L300 190Z" fill="rgba(0,0,0,.28)"/></svg>`;
 const APPS={
-youtube:{t:"YouTube",i:"▶",w:460,h:330,body:()=>`<iframe title="YouTube" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe><div class="embedNote" data-note hidden>No internet for this app — others still work.</div>`},
-spotify:{t:"Spotify",i:"♫",w:380,h:300,body:()=>`<iframe title="Spotify" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M" allow="encrypted-media"></iframe><div class="embedNote" data-note hidden>No internet for this app — others still work.</div>`},
+youtube:{t:"YouTube",i:"▶",w:460,h:330,body:()=>`<iframe title="YouTube" src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe><div class="embedNote" data-note hidden>Still loading… if this stays blank, check the connection in the Dashboard or reopen the window.</div>`},
+spotify:{t:"Spotify",i:"♫",w:380,h:300,body:()=>`<iframe title="Spotify" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M" allow="encrypted-media"></iframe><div class="embedNote" data-note hidden>Still loading… if this stays blank, check the connection in the Dashboard or reopen the window.</div>`},
 clock:{t:"Clock",i:"◷",w:300,h:230,body:()=>`<div class="pad" style="text-align:center"><div class="clockBig" data-clock>--:--</div><div class="muted" data-date></div><p class="muted" data-greet></p></div>`},
 browser:{t:"Browser",i:"◎",w:480,h:380,body:()=>`<div class="browserBar"><input type="url" data-url placeholder="Search or type a URL" value="https://en.wikipedia.org/wiki/Virtual_reality"><button class="btn primary" data-go>Go</button></div><div class="frameWrap"><iframe title="Browser" data-frame src="https://en.wikipedia.org/wiki/Virtual_reality"></iframe></div>`},
 notes:{t:"Notes",i:"✎",w:340,h:320,body:()=>`<div class="pad" style="height:100%"><textarea data-note-text style="height:100%;resize:none" placeholder="Type with the Air Keyboard, your real keyboard, or say: Hey buddy, new note…"></textarea></div>`},
 photos:{t:"Photos",i:"▣",w:420,h:340,body:()=>`<div class="photos">${[["#173a5e","#2f7d5c","#ffd166"],["#3a2a5e","#7d3a5c","#ffb3c7"],["#0e4d5c","#1d7d7a","#fff3b0"],["#5e2a1d","#8a5a2b","#ffd166"]].map(c=>`<figure>${sceneSVG(...c)}</figure>`).join("")}</div><p class="muted" style="padding:0 16px 14px">Your floating gallery. Pinch-hold the content and move to scroll.</p>`},
 calc:{t:"Calculator",i:"＝",w:300,h:400,body:()=>`<div class="calcDisp" data-disp>0</div><div class="calcGrid">${["C","⌫","%","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","="].map(k=>`<button data-k="${k}" class="${"÷×−+=%".includes(k)?"op":""}">${k}</button>`).join("")}</div>`},
-weather:{t:"Weather",i:"☀",w:320,h:270,body:()=>`<div class="pad"><div style="font-size:44px">☀</div><h3 style="margin:6px 0">A good day to present</h3><p class="muted">Live weather needs location + internet, so VisionVR never fakes a forecast. Add your favourite weather site with <b>Add App</b> and it floats here like any app.</p><button class="btn" data-addweather>Add a weather app</button></div>`},
+weather:{t:"Weather",i:"☀",w:320,h:270,body:()=>`<div class="pad"><div style="font-size:44px">☀</div><h3 style="margin:6px 0">A good day to present</h3><p class="muted">Live weather needs location + internet, so NovaVR never fakes a forecast. Add your favourite weather site with <b>Add App</b> and it floats here like any app.</p><button class="btn" data-addweather>Add a weather app</button></div>`},
 lab:{t:"3D Lab",i:"⬢",w:520,h:440,body:()=>`<div class="labWrap" data-lab><div id="labInfo"></div><div class="labBar">${["Solar System","Heart","Molecule","Earth","Atom","DNA"].map((m,i)=>`<button data-model="${i}" class="${i===0?"on":""}">${m}</button>`).join("")}<button data-labzoom="1">＋ Zoom</button><button data-labzoom="-1">−</button></div></div>`},
 };
 const LIBRARY=[["Wikipedia","https://en.wikipedia.org"],["Google","https://www.google.com"],["Khan Academy","https://www.khanacademy.org"],["NASA","https://www.nasa.gov"],["Scratch","https://scratch.mit.edu"],["Code.org","https://code.org"],["OpenStreetMap","https://www.openstreetmap.org"],["DuckDuckGo","https://duckduckgo.com"]];
@@ -283,13 +322,14 @@ function openApp(key,opts={}){
   const id="w"+(++winSeq),el=document.createElement("section");el.className="win";el.dataset.id=id;
   const wdt=Math.min(opts.w||app.w,W()-24),hgt=Math.min(opts.h||app.h,H()-164);
   const off=(wins.size%5)*34;
-  const rec={id,key,el,x:clamp(opts.x??(W()-wdt)/2+off-60,4,Math.max(4,W()-wdt-4)),y:clamp(opts.y??90+off,54,Math.max(54,H()-hgt-70)),w:wdt,h:hgt,pinned:false,locked:false,zoom:1,depth:1};
+  const rec={id,key,el,x:clamp(opts.x??(W()-wdt)/2+off-60,4,Math.max(4,W()-wdt-4)),y:clamp(opts.y??90+off,54,Math.max(54,H()-hgt-70)),w:wdt,h:hgt,pinned:false,locked:false,zoom:1,depth:1,rot:0};
   el.innerHTML=`<div class="win-bar"><span class="win-ico">${app.i}</span><span class="win-title">${esc(app.t)}</span><span class="win-pin">📌 pinned</span><span class="win-lock">🔒 locked</span>
+  <button class="iconbtn" data-act="rot" aria-label="Rotate ${esc(app.t)}">⟳</button>
   <button class="iconbtn" data-act="lock" aria-label="Lock ${esc(app.t)}">🔒</button>
   <button class="iconbtn" data-act="pin" aria-label="Pin ${esc(app.t)}">📌</button>
   <button class="iconbtn" data-act="min" aria-label="Minimise ${esc(app.t)}">−</button>
   <button class="iconbtn" data-act="close" aria-label="Close ${esc(app.t)}">✕</button></div>
-  <div class="win-body">${app.body?app.body():""}</div><div class="resize" aria-hidden="true"></div>`;
+  <div class="win-body">${app.body?app.body():""}</div><div class="resize" aria-hidden="true"></div><div class="rotate" aria-hidden="true">⟳</div>`;
   $("#windows").appendChild(el);wins.set(id,rec);place(rec);focusWin(rec);initWin(rec,app);
   if(S.started){buddy.react("happy");
     if(key==="spotify")buddy.musicUntil=performance.now()+90000;
@@ -297,12 +337,13 @@ function openApp(key,opts={}){
   el.addEventListener("pointerdown",()=>focusWin(rec),true);
   el.querySelector(".win-bar").addEventListener("pointerdown",e=>startDrag(e,rec,"move"));
   el.querySelector(".resize").addEventListener("pointerdown",e=>startDrag(e,rec,"resize"));
+  el.querySelector(".rotate").addEventListener("pointerdown",e=>startDrag(e,rec,"rotate"));
   el.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();winAct(rec,b.dataset.act)}));
   saveLayout();return rec;
 }
 function applyWinTransform(r){
   const s=r.zoom*r.depth;
-  r.el.style.transform=`translate(${r.x}px,${r.y}px) scale(${s})`;
+  r.el.style.transform=`translate(${r.x}px,${r.y}px) rotate(${r.rot||0}deg) scale(${s})`;
   r.el.style.opacity=r.depth<1?String(0.55+r.depth*0.45):"1";
   r.el.style.filter=r.depth<1?`brightness(${0.7+r.depth*0.3})`:"";
 }
@@ -315,6 +356,7 @@ function winAct(r,act){
     S.focused=[...wins.values()].pop()||null;if(S.focused)focusWin(S.focused);buddy.react("surprised");buddySay("Closed. Open palm brings it back.",false);saveLayout()}
   else if(act==="min"){r.el.classList.toggle("min");place(r)}
   else if(act==="pin"){r.pinned=!r.pinned;r.el.classList.toggle("pinned",r.pinned);if(r.pinned)r.el.style.zIndex=++S.z;toast(r.pinned?"Pinned on top":"Unpinned")}
+  else if(act==="rot"){r.rot=((r.rot||0)+15)%360;place(r);saveLayout();toast("Rotated to "+Math.round(r.rot)+"°")}
   else if(act==="lock"){r.locked=!r.locked;r.el.classList.toggle("locked",r.locked);
     if(r.locked)r.pinned=true,r.el.classList.add("pinned");
     toast(r.locked?"Locked in place — drags ignored":"Unlocked");buddySay(r.locked?"Locked! It won't move now.":"Unlocked.",false)}
@@ -327,8 +369,12 @@ function closeAllWindows(){
 }
 function startDrag(e,r,mode){if(e.target.closest("button"))return;if(r.locked){toast("Window is locked — tap 🔒 to unlock");return}
   e.preventDefault();focusWin(r);
-  const sx=e.clientX,sy=e.clientY,ox=r.x,oy=r.y,ow=r.w,oh=r.h;r.el.classList.add("grabbed");
-  const mv=ev=>{if(mode==="move"){r.x=ox+ev.clientX-sx;r.y=oy+ev.clientY-sy}else{r.w=clamp(ow+ev.clientX-sx,210,W());r.h=clamp(oh+ev.clientY-sy,150,H())}place(r)};
+  const sx=e.clientX,sy=e.clientY,ox=r.x,oy=r.y,ow=r.w,oh=r.h;
+  const cx=r.x+r.w/2,cy=r.y+r.h/2,a0=Math.atan2(sy-cy,sx-cx),rot0=r.rot||0;
+  r.el.classList.add("grabbed");
+  const mv=ev=>{if(mode==="move"){r.x=ox+ev.clientX-sx;r.y=oy+ev.clientY-sy}
+    else if(mode==="rotate"){const a=Math.atan2(ev.clientY-cy,ev.clientX-cx);r.rot=((rot0+(a-a0)*180/Math.PI)%360+360)%360}
+    else{r.w=clamp(ow+ev.clientX-sx,210,W());r.h=clamp(oh+ev.clientY-sy,150,H())}place(r)};
   const up=()=>{r.el.classList.remove("grabbed");removeEventListener("pointermove",mv);removeEventListener("pointerup",up);buddyPraise();saveLayout()};
   addEventListener("pointermove",mv);addEventListener("pointerup",up)}
 function zoomWin(r,f){if(!r||r.locked)return;const nw=clamp(r.w*f,210,W()-8),nh=clamp(r.h*f,150,H()-70);
@@ -338,7 +384,7 @@ function setWinDepth(r,d){if(!r||r.locked)return;r.depth=clamp(d,0.55,1.6);apply
 function initWin(r,app){
   const q=s=>r.el.querySelector(s);
   const fr=q("iframe");if(fr){let loaded=false;fr.addEventListener("load",()=>loaded=true);
-    setTimeout(()=>{if(!loaded){const n=q("[data-note]");if(n)n.hidden=false}},6000)}
+    setTimeout(()=>{if(!loaded){const n=q("[data-note]");if(n)n.hidden=false}},15000)}
   if(r.key==="clock"){const tick=()=>{const d=new Date(),c=q("[data-clock]");if(!c)return;
     c.textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
     q("[data-date]").textContent=d.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"});
@@ -365,7 +411,7 @@ function addCustomApp(name,url){
   buildMenu();buildDock();
   openApp("custom:"+u,{force:true,app:{t:host,i:"⬡",w:480,h:380,body:()=>`<iframe title="${esc(host)}" src="${esc(u)}"></iframe>
   <div class="embedNote">If this stays blank, the site blocks embedding. <button class="btn primary" onclick="window.open('${esc(u)}','_blank','noopener')">Open in browser</button></div>`}});
-  toast(host+" added inside VisionVR");buddySay("Added "+host+"! Pinch-hold its content to scroll.",true);
+  toast(host+" added inside NovaVR");buddySay("Added "+host+"! Pinch-hold its content to scroll.",true);
 }
 function calcEval(src){const t=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/%/g,"/100");
   let i=0;const peek=()=>t[i];
@@ -375,20 +421,21 @@ function calcEval(src){const t=src.replace(/×/g,"*").replace(/÷/g,"/").replace
   function term(){let v=factor();while(peek()==="*"||peek()==="/"){const op=t[i++];const r=factor();v=op==="*"?v*r:v/r}return v}
   function expr2(){let v=term();while(peek()==="+"||peek()==="-"){const op=t[i++];const r=term();v=op==="+"?v+r:v-r}return v}
   const v=expr2();if(i<t.length||!isFinite(v))throw 0;return v}
-function saveLayout(){store.set("layout",[...wins.values()].map(r=>({key:r.key,x:r.x,y:r.y,w:r.w,h:r.h,locked:r.locked,pinned:r.pinned,zoom:r.zoom,depth:r.depth})))}
+function saveLayout(){store.set("layout",[...wins.values()].map(r=>({key:r.key,x:r.x,y:r.y,w:r.w,h:r.h,locked:r.locked,pinned:r.pinned,zoom:r.zoom,depth:r.depth,rot:r.rot||0})))}
 function restoreLayout(){const lay=store.get("layout",null);
   if(!lay||!lay.length)return false;
   for(const s of lay){const rec=openApp(s.key,{x:s.x,y:s.y,w:s.w,h:s.h,force:true});
-    if(rec){rec.locked=!!s.locked;rec.pinned=!!s.pinned;rec.zoom=s.zoom||1;rec.depth=s.depth||1;
+    if(rec){rec.locked=!!s.locked;rec.pinned=!!s.pinned;rec.zoom=s.zoom||1;rec.depth=s.depth||1;rec.rot=s.rot||0;
       rec.el.classList.toggle("locked",rec.locked);rec.el.classList.toggle("pinned",rec.pinned);place(rec)}}
   return true}
 /* ---------- dock + menu + panels ---------- */
-const DOCK=[["youtube","▶","YouTube"],["spotify","♫","Spotify"],["lab","⬢","3D Lab"],["clock","◷","Clock"],["browser","◎","Browser"],["notes","✎","Notes"],["menu","✦","Menu"],["mic","🎙","Mic"]];
-function buildDock(){$("#dock").innerHTML=DOCK.filter(d=>d[0]==="menu"||d[0]==="mic"||isAllowed(d[0])).map(d=>`<button class="dockbtn${d[0]==="mic"&&S.voice?" mic-on":""}" data-dock="${d[0]}" aria-label="${d[2]}" title="${d[2]}">${d[1]}</button>`).join("");
+const DOCK=[["youtube","▶","YouTube"],["spotify","♫","Spotify"],["lab","⬢","3D Lab"],["clock","◷","Clock"],["browser","◎","Browser"],["notes","✎","Notes"],["draw","✏","Draw"],["menu","✦","Menu"],["mic","🎙","Mic"]];
+function buildDock(){$("#dock").innerHTML=DOCK.filter(d=>d[0]==="menu"||d[0]==="mic"||d[0]==="draw"||isAllowed(d[0])).map(d=>`<button class="dockbtn${d[0]==="mic"&&S.voice?" mic-on":""}${d[0]==="draw"&&S.draw?" draw-on":""}" data-dock="${d[0]}" aria-label="${d[2]}" title="${d[2]}">${d[1]}</button>`).join("");
   $$("#dock [data-dock]").forEach(b=>b.onclick=()=>dockAction(b.dataset.dock))}
 function dockAction(k){
   if(k==="menu"){toggleMenu()}
   else if(k==="mic"){toggleVoice()}
+  else if(k==="draw"){setDraw(!S.draw)}
   else openApp(k);
 }
 const MENU_APPS=()=>allowedApps().map(k=>[k,APPS[k].i]);
@@ -398,7 +445,7 @@ function buildMenu(){
   const acts=[["add","＋ Add App"],["draw","✏ Draw"],["sticky","▣ New note"],["kbd","⌨ Keyboard"],
     ["gestures","✋ Gestures"],["dash","▦ Dashboard"],["apps","⬡ Allowed Apps"],["voice","🎙 Talk to buddy"],
     ["cardboard","🥽 Cardboard"],["sceneStudy","📚 Study scene"],["sceneChill","🎧 Chill scene"],
-    ["beam","🔦 Beam: "+(S.beamOn?"on":"off")],["mute","🔇 Voice: "+(S.muted?"off":"on")],["about","ℹ About"],["restart","↻ Restart tracking"],["closeAll","✕ Close all windows"],["close","✕ Close"]];
+    ["beam","🔦 Beam: "+(S.beamOn?"on":"off")],["mute","🔇 Voice: "+(S.muted?"off":"on")],["about","ℹ About"],["test","🧪 Test tracking"],["restart","↻ Restart tracking"],["closeAll","✕ Close all windows"],["home","⌂ Home"],["close","✕ Close"]];
   $("#menuActions").innerHTML=acts.map(a=>`<button class="btn" data-ma="${a[0]}">${a[1]}</button>`).join("");
   $$("#menuActions [data-ma]").forEach(b=>b.onclick=()=>menuAction(b.dataset.ma));
   $("#libGrid").innerHTML=LIBRARY.map(a=>`<button data-lib="${esc(a[1])}">${esc(a[0])}</button>`).join("");
@@ -412,16 +459,18 @@ function menuAction(k){
   else if(k==="sticky"){newSticky();toggleMenu(false)}
   else if(k==="kbd"){showKbd(true);toggleMenu(false)}
   else if(k==="gestures"){openPanel("gestPanel");toggleMenu(false)}
-  else if(k==="dash"){openDash();toggleMenu(false)}
+  else if(k==="dash"){showView("dash");openDash();toggleMenu(false)}
   else if(k==="apps"){openAllowed();toggleMenu(false)}
   else if(k==="voice"){openPanel("voicePanel");toggleMenu(false)}
-  else if(k==="cardboard"){setCardboard(!S.cardboard);toggleMenu(false)}
+  else if(k==="cardboard"){S.cardboard?exitVR():enterVR();toggleMenu(false)}
   else if(k==="sceneStudy"){applyScene("study");toggleMenu(false)}
   else if(k==="sceneChill"){applyScene("chill");toggleMenu(false)}
   else if(k==="beam"){S.beamOn=!S.beamOn;toast("Beam "+(S.beamOn?"on":"off"));buildMenu()}
   else if(k==="mute"){S.muted=!S.muted;if(S.muted)speechSynthesis.cancel();toast(S.muted?"Buddy voice off":"Buddy voice on");buildMenu()}
   else if(k==="about"){openPanel("aboutPanel");toggleMenu(false)}
+  else if(k==="test"){testTracking();toggleMenu(false);toast("Tracking test running — see Dashboard for the result")}
   else if(k==="restart"){restartTracking();toggleMenu(false)}
+  else if(k==="home"){goHome();toggleMenu(false)}
   else if(k==="closeAll"){closeAllWindows();toggleMenu(false)}
   else if(k==="close"){toggleMenu(false)}
 }
@@ -438,9 +487,14 @@ function toggleMenu(force,at){
   else if(open){m.style.left="";m.style.top="";m.style.transform="";m.style.left="50%";m.style.top="50%";m.style.marginLeft="-150px";m.style.marginTop="-110px"}
   if(open)buildMenu();
 }
-function openPanel(id){$$(".panel").forEach(p=>p.classList.toggle("open",p.id===id))}
+function openPanel(id){if(S.view==="home")showView("ar");$$(".panel").forEach(p=>p.classList.toggle("open",p.id===id))}
 $$("[data-close]").forEach(b=>b.onclick=()=>{const p=$("#"+b.dataset.close);if(p)p.classList.remove("open")});
 $("#menuClose").onclick=()=>toggleMenu(false);
+$("#homeAR").onclick=()=>enterAR();
+$("#homeVR").onclick=()=>enterVR();
+$("#homeDash").onclick=()=>{showView("dash");openDash()};
+$("#homeBtn").onclick=()=>goHome();
+$$("#dashPanel [data-close]").forEach(b=>b.addEventListener("click",()=>{if(S.view==="dash")showView("home")}));
 $("#drawClose").onclick=()=>setDraw(false);
 $("#addUrlBtn").onclick=()=>{const u=$("#addUrl").value.trim();if(!u){toast("Paste a URL first");return}
   addCustomApp("",u);$("#addUrl").value="";$("#addPanel").classList.remove("open")};
@@ -456,6 +510,8 @@ const GESTURES=[
  ["fist","✊","Closed fist, hold ~0.8s","Menu pops up right by your fist."],
  ["spread","👐","Two-hand pinch apart / together","Zooms the focused window (any app)."],
  ["depth","🙌","Both hands push / pull together","Moves the focused window nearer / farther (depth)."],
+ ["twist","🌀","Two-hand twist","Twist both pinched hands to rotate the focused window to any angle."],
+ ["rotate","⟳","Rotate handle","Drag the ⟳ corner of a window — or tap ⟳ in its top bar for +15°."],
  ["swipe","👋","Open palm, fast swipe left / right","Switches to the next window."],
  ["thumbsup","👍","Thumbs-up, hold 0.5s","Locks / unlocks the focused window in place."],
 ];
@@ -494,7 +550,7 @@ function runAction(a){
   if(a==="dashboard"){openDash();return}
   if(a==="close"&&S.focused){winAct(S.focused,"close");return}
   if(a==="lock"&&S.focused){winAct(S.focused,"lock");return}
-  if(a==="cardboard"){setCardboard(!S.cardboard);return}
+  if(a==="cardboard"){S.cardboard?exitVR():enterVR();return}
   if(a==="note"){newSticky();return}
   if(a==="music"){openApp("spotify");return}
   if(a==="next"){cycleFocus(1);return}
@@ -507,11 +563,13 @@ function openDash(){
    <div class="kv"><b>Render</b><span>${fps}</span></div>
    <div class="kv"><b>Tracking</b><span>${trackStage} · ${detHands.length?detHands.length+" hand(s)":"no hand"}</span></div>
    <div class="kv"><b>Last error</b><span>${trackError?esc(trackError):"none"}</span></div>
-   <div class="kv"><b>Camera</b><span>${S.camera?"on · 640×480":"off / demo mode"}</span></div>
+   <div class="kv"><b>Camera</b><span>${camStateTxt}</span></div>
+   <div class="kv"><b>Internet</b><span>${netOnline===null?"checking…":netOnline?"online":"OFFLINE — "+esc(netLast)}</span></div>
    <div class="kv"><b>Windows open</b><span>${wins.size}</span></div>
    <div class="kv"><b>Mic</b><span>${S.voice?"listening":"off"}</span></div>
    <div class="kv"><b>Shortcuts</b><span>${S.shortcuts.length} saved</span></div>
-   <p style="margin:10px 0 0"><button class="btn" id="dashRestart">↻ Restart tracking</button></p>`;
+   <p style="margin:10px 0 0"><button class="btn" id="dashTest">🧪 Test tracking</button> <button class="btn" id="dashRestart">↻ Restart tracking</button> <button class="btn" id="dashNet">🌐 Check connection</button></p>
+   <p class="muted" id="dashTestOut" style="margin:8px 0 0">${dashTestOut?esc(dashTestOut):""}</p>`;
   $("#dashWins").innerHTML=[...wins.values()].map(r=>`<div class="grow"><span class="gi">${APPS[r.key]?APPS[r.key].i:"⬡"}</span><span class="gt"><b>${esc(APPS[r.key]?APPS[r.key].t:r.key)}</b><span>${r.locked?"🔒 locked · ":""}${r.pinned?"📌 pinned":""}</span></span><button class="btn" data-focus-win="${r.id}">Focus</button><button class="btn" data-close-win="${r.id}">Close</button></div>`).join("")||`<p class="muted">No windows open.</p>`;
   $$("#dashWins [data-focus-win]").forEach(b=>b.onclick=()=>{const r=wins.get(b.dataset.focusWin);if(r){focusWin(r);r.el.classList.remove("min");place(r)}});
   $$("#dashWins [data-close-win]").forEach(b=>b.onclick=()=>{const r=wins.get(b.dataset.closeWin);if(r)winAct(r,"close");openDash()});
@@ -525,15 +583,17 @@ function openDash(){
   $$("#dashToggles [data-tgl]").forEach(b=>b.onclick=()=>{const k=b.dataset.tgl;
     if(k==="beam"){S.beamOn=!S.beamOn}
     else if(k==="mute"){S.muted=!S.muted;if(S.muted)speechSynthesis.cancel()}
-    else if(k==="cardboard"){setCardboard(!S.cardboard)}
+    else if(k==="cardboard"){S.cardboard?exitVR():enterVR()}
     else if(k==="draw"){setDraw(!S.draw)}
     else if(k==="buddy"){buddy.hidden=!buddy.hidden;$("#buddy").style.display=buddy.hidden?"none":"block"}
     openDash();buildMenu()});
   $("#dashBuddy").innerHTML=`<div class="kv"><b>Status</b><span>${buddy.seated?"Sitting on cushion":buddy.watching?"Watching with you":buddy.hidden?"Hidden":"Waddling around"}</span></div>
    <div class="kv"><b>Mood</b><span>${buddy.mood||"happy"}</span></div>
    <p style="margin:10px 0 0"><button class="btn" id="dashTalk">Say hello</button> <button class="btn" id="dashSit">Sit on cushion</button></p>`;
-  $("#dashTalk").onclick=()=>buddySay("Hello! I'm your VisionVR buddy!",true);
+  ($("#dashTalk")||{}).onclick=()=>buddySay("Hello! I'm your NovaVR buddy — the real 3D penguin!",true);
   const dr=$("#dashRestart");if(dr)dr.onclick=()=>{restartTracking();setTimeout(openDash,800)};
+  const dt=$("#dashTest");if(dt)dt.onclick=async()=>{await testTracking();openDash()};
+  const dn=$("#dashNet");if(dn)dn.onclick=async()=>{await checkNet();openDash()};
   $("#dashSit").onclick=()=>seatOnCushion(true);
   openPanel("dashPanel");
 }
@@ -602,12 +662,14 @@ const drawCv=$("#drawCv"),dctx=drawCv.getContext("2d");
 let strokes=store.get("strokes",[]),curStroke=null,drawColor="#5ee7ff";
 function redrawStrokes(){dctx.clearRect(0,0,W(),H());dctx.lineCap=dctx.lineJoin="round";
   for(const s of strokes){dctx.strokeStyle=s.color;dctx.lineWidth=s.w;dctx.beginPath();
-    s.pts.forEach((p,i)=>i?dctx.lineTo(p[0],p[1]):dctx.moveTo(p[0],p[1]));dctx.stroke()}}
+    const p=s.pts;if(!p.length)continue;dctx.moveTo(p[0][0],p[0][1]);
+    for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;dctx.quadraticCurveTo(p[i][0],p[i][1],mx,my)}
+    if(p.length>1)dctx.lineTo(p[p.length-1][0],p[p.length-1][1]);dctx.stroke()}}
 function buildDrawBar(){
   $("#swatches").innerHTML=["#5ee7ff","#ffffff","#ffd166","#ff8fb3","#7ee2a0"].map(c=>`<button class="swatch${c===drawColor?" on":""}" style="background:${c}" data-c="${c}" aria-label="Colour ${c}"></button>`).join("");
   $$("#swatches .swatch").forEach(b=>b.onclick=()=>{drawColor=b.dataset.c;S.erase=false;buildDrawBar()});
 }
-function setDraw(on){S.draw=on;if(!on)S.erase=false;$("#drawBar").classList.toggle("open",on);if(on)buildDrawBar();toast(on?"Draw mode — pinch and move to draw":"Draw mode off")}
+function setDraw(on){S.draw=on;if(!on)S.erase=false;$("#drawBar").classList.toggle("open",on);if(on)buildDrawBar();toast(on?"Draw mode — pinch and move to draw":"Draw mode off");buildDock()}
 $("#drawUndo").onclick=()=>{strokes.pop();store.set("strokes",strokes);redrawStrokes()};
 $("#drawErase").onclick=()=>{S.erase=!S.erase;toast(S.erase?"Eraser — beam + pinch on a stroke to delete":"Eraser off")};
 $("#drawClear").onclick=()=>{if(confirm("Clear all drawings?")){strokes=[];store.set("strokes",strokes);redrawStrokes()}};
@@ -617,7 +679,10 @@ function drawPoint(x,y,start){
   if(start||!curStroke){curStroke={color:drawColor,w:5,pts:[[x,y]]};strokes.push(curStroke)}
   else curStroke.pts.push([x,y]);
   dctx.strokeStyle=curStroke.color;dctx.lineWidth=curStroke.w;dctx.lineCap=dctx.lineJoin="round";
-  const p=curStroke.pts,n=p.length;if(n>1){dctx.beginPath();dctx.moveTo(p[n-2][0],p[n-2][1]);dctx.lineTo(p[n-1][0],p[n-1][1]);dctx.stroke()}
+  const p=curStroke.pts,n=p.length;
+  if(n>2){const mx=(p[n-1][0]+p[n-2][0])/2,my=(p[n-1][1]+p[n-2][1])/2,px=(p[n-2][0]+p[n-3][0])/2,py=(p[n-2][1]+p[n-3][1])/2;
+    dctx.beginPath();dctx.moveTo(px,py);dctx.quadraticCurveTo(p[n-2][0],p[n-2][1],mx,my);dctx.stroke()}
+  else if(n>1){dctx.beginPath();dctx.moveTo(p[n-2][0],p[n-2][1]);dctx.lineTo(p[n-1][0],p[n-1][1]);dctx.stroke()}
   if(curStroke.pts.length%12===0)store.set("strokes",strokes);
 }
 /* ---------- buddy: cape penguin (image) ---------- */
@@ -636,16 +701,14 @@ function buddySay(text,speak=true,pointEl=null){
       if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
   }
 }
-function buddyReact(mood){buddy.mood=mood;const img=$("#buddyImg");
-  if(mood==="surprised"){img.style.transform="scale(1.15)";setTimeout(()=>img.style.transform="",500)}
-  if(mood==="happy"){buddyEl().classList.add("bob");setTimeout(()=>buddyEl().classList.remove("bob"),2600)}
-}
+function buddyReact(mood){buddy.mood=mood;const st=window.__novaBuddyState;
+  if(st){st.mood=mood;st.pulse=mood==="surprised"?1.4:1}}
 function buddyPraise(){const n=Date.now();if(n-buddy.lastPraise<9000)return;buddy.lastPraise=n;
   const lines=["Nice! You moved a window!","Smooth moves!","You're getting good at this!","That's the way!"];
   buddySay(lines[Math.floor(Math.random()*lines.length)],false)}
 function buddyTap(){
   const acts=[
-    ()=>{buddyEl().classList.add("waddle");setTimeout(()=>buddyEl().classList.remove("waddle"),1600);buddySay("Waddle waddle! I'm the cape penguin!",true)},
+    ()=>{if(window.__novaBuddyState)window.__novaBuddyState.waveUntil=performance.now()+1800;buddySay("Waddle waddle! I'm the real 3D penguin!",true)},
     ()=>{buddyReact("happy");buddySay("Try open palm for the menu!",true,$("#dock"))},
     ()=>{buddySay("Did you know? Penguins can jump 6 feet high!",true)},
     ()=>{buddySay("Drag my cushion anywhere — tap it and I'll sit and watch with you!",false,$("#cushion"))},
@@ -656,36 +719,31 @@ function cushionCenter(){const c=$("#cushion");return{x:c.offsetLeft+c.offsetWid
 function seatOnCushion(on){
   buddy.seated=on;buddy.watching=on;
   const b=buddyEl(),cc=cushionCenter();
-  if(on){buddy.x=buddy.tx=cc.x-59;buddy.y=buddy.ty=cc.y-128;b.classList.add("sit");b.classList.remove("bob","waddle");
+  if(on){buddy.x=buddy.tx=cc.x-59;buddy.y=buddy.ty=cc.y-128;if(window.__novaBuddyState)window.__novaBuddyState.seated=true;
     buddySay("Okay okay… I'm sitting. Watching with you. (Arms crossed, obviously.)",true)}
-  else{b.classList.remove("sit");buddySay("Free again! Waddle time!",false)}
+  else{if(window.__novaBuddyState)window.__novaBuddyState.seated=false;buddySay("Free again! Waddle time!",false)}
 }
 function buddyFrame(now,dt){
   const b=buddyEl();if(!b||buddy.hidden)return;
-  // blink every 2–5s
-  if(now-buddy.lastBlink>2200+Math.random()*2800){buddy.lastBlink=now;b.classList.add("blink");setTimeout(()=>b.classList.remove("blink"),180)}
+  const st=window.__novaBuddyState;
   // roam: pick a nearby spot, waddle to it (only while NOT seated)
+  let waddling=false;
   if(!buddy.seated&&!buddy.watching){
     if(now>buddy.roamUntil){
       buddy.roamUntil=now+5000+Math.random()*5000;
       buddy.roamTx=clamp(20+Math.random()*(W()-160),0,W()-118);
       buddy.roamTy=clamp(120+Math.random()*(H()-320),54,H()-180);
-      b.classList.add("waddle");
     }
     buddy.tx=lerp(buddy.tx,buddy.roamTx,.006*dt*16/16*0.9);
     buddy.ty=lerp(buddy.ty,buddy.roamTy,.006*dt*16/16*0.9);
-    if(Math.hypot(buddy.tx-buddy.roamTx,buddy.ty-buddy.roamTy)<8)b.classList.remove("waddle");
+    waddling=Math.hypot(buddy.tx-buddy.roamTx,buddy.ty-buddy.roamTy)>=8;
   }
-  // flail while being dropped on the cushion
-  if(now<buddy.flailUntil)b.classList.add("flail");else b.classList.remove("flail");
   // watch mode: sit at corner of focused youtube window
   let yt=null,sp=null;for(const w of wins.values()){if(w.key==="youtube")yt=w;if(w.key==="spotify")sp=w}
   if(yt&&!buddy.seated&&now>buddy.sitSuppressUntil&&!buddy.watching){
-    buddy.watching=true;buddy.tx=yt.x+yt.w-140;buddy.ty=yt.y+yt.h-150;b.classList.add("sit");
+    buddy.watching=true;buddy.tx=yt.x+yt.w-140;buddy.ty=yt.y+yt.h-150;
   }
-  if(sp&&now<buddy.musicUntil){b.classList.add("bob")}else if(!buddy.seated)b.classList.remove("bob");
-  if(buddy.watching&&(!yt||buddy.seated===false&&now>buddy.sitSuppressUntil+1)){/* keep watching while yt open */}
-  if(buddy.watching&&!yt){buddy.watching=false;b.classList.remove("sit")}
+  if(buddy.watching&&!yt)buddy.watching=false;
   // smooth glide to target (spring-ish lerp), never teleport
   buddy.x=lerp(buddy.x,buddy.tx,.08);buddy.y=lerp(buddy.y,buddy.ty,.08);
   // eyes follow the beam dot: slight head tilt toward cursor
@@ -693,6 +751,9 @@ function buddyFrame(now,dt){
   const tilt=clamp(dx/600,-0.12,0.12);
   b.style.left=buddy.x+"px";b.style.top=buddy.y+"px";
   b.style.transform=`rotate(${tilt}rad)`;
+  // drive the real 3D model (module script renders it from this state)
+  if(st){st.seated=buddy.seated;st.watching=buddy.watching;st.waddle=waddling;
+    st.flail=now<buddy.flailUntil;st.bob=!!(sp&&now<buddy.musicUntil);st.tilt=tilt}
 }
 /* ---------- voice: buddy talks back ---------- */
 const SR=()=>window.Capacitor&&window.Capacitor.Plugins?window.Capacitor.Plugins.SpeechRecognition:null;
@@ -756,8 +817,8 @@ function voiceCommand(cmd){
       return}
   }
   if(cmd.includes("close")){if(S.focused){winAct(S.focused,"close");buddySay("Closed!",true)}else buddySay("Nothing to close.",true)}
-  else if(cmd.includes("cardboard")){setCardboard(true);buddySay("Cardboard mode!",true)}
-  else if(cmd.includes("normal")){setCardboard(false);buddySay("Normal mode!",true)}
+  else if(cmd.includes("cardboard")){enterVR();buddySay("VR view!",true)}
+  else if(cmd.includes("normal")){exitVR();buddySay("Normal mode!",true)}
   else if(cmd.includes("next window")){cycleFocus(1);buddySay("Next window!",true)}
   else if(cmd.includes("hide buddy")){buddy.hidden=true;$("#buddy").style.display="none";buddySay("Hiding!",true)}
   else if(cmd.includes("show buddy")){buddy.hidden=false;$("#buddy").style.display="block";buddySay("I'm back!",true)}
@@ -866,16 +927,17 @@ function setCardboard(on){
   if(on){toast("Cardboard mode — slide phone into viewer");buddySay("Cardboard mode! Turn your head.",false);
     if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function")
       DeviceOrientationEvent.requestPermission().catch(()=>{});
-    updateMirror();mirrorTimer=setInterval(updateMirror,900);sizeCanvases()}
+    updateMirror();mirrorTimer=setInterval(updateMirror,400);sizeCanvases()}
   else{clearInterval(mirrorTimer);$("#mirror").innerHTML="";stage.style.transform="";sizeCanvases();toast("Normal mode")}
   buildMenu();
 }
 function updateMirror(){if(!S.cardboard)return;const m=$("#mirror");
   const clone=stage.cloneNode(true);clone.removeAttribute("id");
-  clone.querySelectorAll("video,canvas,#start,#dock,#status,#menu,.panel,#kbd,#drawBar,#toast,#hint").forEach(n=>n.remove());
+  clone.querySelectorAll("video,canvas,#dock,#status,#menu,.panel,#kbd,#drawBar,#toast,#hint,#camPrompt").forEach(n=>n.remove());
+  clone.querySelectorAll("iframe").forEach(f=>{const d=document.createElement("div");d.className="mirrorNote";d.textContent="▣ "+(f.title||"App");f.replaceWith(d)});
   clone.style.cssText=`position:absolute;inset:0;transform:translateX(${+$("#ipd").value}px);pointer-events:none`;
   m.innerHTML="";m.appendChild(clone)}
-$("#cbExit").onclick=()=>setCardboard(false);
+$("#cbExit").onclick=()=>exitVR();
 $("#ipd").addEventListener("input",updateMirror);
 /* ---------- fixed portrait UI: no tilt, no rotation — options stay in one place ----------
    (Cardboard mode still uses the gyro to pan the view; see deviceorientation below.) */
@@ -923,6 +985,11 @@ function grabStart(x,y,handSize){
   // a hold starting on a button/field must never start drawing
   if(el.closest("button,input,textarea,select"))return;
   if(S.draw){drawPoint(x,y,true);grab={type:"draw"};return}
+  const rotGrip=el.closest(".rotate");
+  if(rotGrip){const wEl=el.closest(".win");
+    if(wEl){const r2=wins.get(wEl.dataset.id);
+      if(r2&&!r2.locked){focusWin(r2);
+        grab={type:"rotate",r:r2,cx:r2.x+r2.w/2,cy:r2.y+r2.h/2,a0:Math.atan2(y-(r2.y+r2.h/2),x-(r2.x+r2.w/2)),rot0:r2.rot||0};return}}}
   const kbdBar=el.closest("#kbdBar");
   if(kbdBar){const k=$("#kbd");grab={type:"kbd",dx:x-k.offsetLeft,dy:y-k.offsetTop};return}
   const sticky=el.closest(".sticky");
@@ -941,10 +1008,12 @@ function grabStart(x,y,handSize){
 function grabMove(x,y,handSize){
   if(!grab)return;
   if(grab.type==="draw"){drawPoint(x,y,false);return}
+  if(grab.type==="rotate"){const a=Math.atan2(y-grab.cy,x-grab.cx);
+    grab.r.rot=((grab.rot0+(a-grab.a0)*180/Math.PI)%360+360)%360;place(grab.r);return}
   if(grab.type==="kbd"){const k=$("#kbd");k.style.left=clamp(x-grab.dx,-k.offsetWidth+90,W()-70)+"px";k.style.top=clamp(y-grab.dy,50,H()-70)+"px";return}
   if(grab.type==="sticky"){grab.el.style.left=clamp(x-grab.dx,0,W()-80)+"px";grab.el.style.top=clamp(y-grab.dy,50,H()-80)+"px";return}
   if(grab.type==="buddy"){buddy.x=buddy.tx=clamp(x-grab.dx,0,W()-118);buddy.y=buddy.ty=clamp(y-grab.dy,54,H()-180);
-    buddy.seated=false;buddy.watching=false;buddyEl().classList.remove("sit");return}
+    buddy.seated=false;buddy.watching=false;if(window.__novaBuddyState){window.__novaBuddyState.seated=false;window.__novaBuddyState.watching=false}return}
   if(grab.type==="cushion"){const c=$("#cushion");
     c.style.left=clamp(x-grab.dx,0,W()-134)+"px";c.style.top=clamp(y-grab.dy,54,H()-108)+"px";return}
   if(grab.type==="lab"&&lab){lab.ry+=(x-grab.lx)*.012;lab.rx=clamp(lab.rx+(y-grab.ly)*.012,-1.1,1.1);grab.lx=x;grab.ly=y;
@@ -999,7 +1068,7 @@ function drawBeam(now){
   bctx.shadowBlur=0;
   const hover=!!cursor.hover,dotR=cursor.pinch?7:hover?10:7.5;
   bctx.beginPath();bctx.arc(cursor.x,cursor.y,dotR+7,0,7);bctx.fillStyle="rgba(255,255,255,.22)";bctx.fill();
-  bctx.beginPath();bctx.arc(cursor.x,cursor.y,dotR,0,7);bctx.fillStyle="#fff";bctx.fill();
+  bctx.beginPath();bctx.arc(cursor.x,cursor.y,dotR,0,7);bctx.fillStyle=S.draw?drawColor:"#fff";bctx.fill();
   bctx.beginPath();bctx.arc(cursor.x,cursor.y,dotR*.5,0,7);bctx.fillStyle="#5ee7ff";bctx.fill();
   if(cursor.pinch){bctx.beginPath();bctx.arc(cursor.x,cursor.y,15,0,7);
     bctx.strokeStyle="#fff";bctx.lineWidth=2.5;bctx.stroke()}
@@ -1060,7 +1129,7 @@ function analyseHand(lm){
     wrist:v2s(wrist.x,wrist.y)};
 }
 const G={candidate:"none",count:0,pose:"none",poseSince:0,fired:{},pinchStart:0,pinching:false,grabbing:false,
-  palmX:0,palmT:0,swipeCool:0,spread0:0,spreadZoom0:1,spreadDepth0:1,size0:0};
+  palmX:0,palmT:0,swipeCool:0,spread0:0,spreadZoom0:1,spreadDepth0:1,size0:0,twist0:0,twistRot0:0};
 function confirmPose(raw,now){
   if(raw===G.candidate)G.count++;else{G.candidate=raw;G.count=1}
   const believed=G.count>=2?raw:G.pose;
@@ -1094,14 +1163,17 @@ function handleGestures(hands,now){
     if(a.pinchRatio<.5&&b.pinchRatio<.5){
       const d=Math.hypot(a.tip.x-b.tip.x,a.tip.y-b.tip.y);
       const avgSize=(a.handSize+b.handSize)/2;
-      if(!G.spread0){G.spread0=d;G.size0=avgSize;G.spreadZoom0=S.focused?S.focused.zoom:1;G.spreadDepth0=S.focused?S.focused.depth:1}
+      const ang=Math.atan2(b.tip.y-a.tip.y,b.tip.x-a.tip.x);
+      if(!G.spread0){G.spread0=d;G.size0=avgSize;G.spreadZoom0=S.focused?S.focused.zoom:1;G.spreadDepth0=S.focused?S.focused.depth:1;
+        G.twist0=ang;G.twistRot0=S.focused?S.focused.rot||0:0}
       else if(S.focused){
         setWinZoom(S.focused,G.spreadZoom0*clamp(d/G.spread0,.5,2.2));
         setWinDepth(S.focused,G.spreadDepth0*clamp(avgSize/G.size0,.55,1.6));
+        S.focused.rot=((G.twistRot0+(ang-G.twist0)*180/Math.PI)%360+360)%360;place(S.focused);
         if(lab&&S.focused.key==="lab")lab.zoom=clamp(9*(G.spread0/Math.max(d,1)),4.5,14);
       }
-    }else{G.spread0=0}
-  }else G.spread0=0;
+    }else{G.spread0=0;G.twist0=0}
+  }else{G.spread0=0;G.twist0=0}
   /* open palm 0.7s = palm menu (anchored to the palm); swipe = palm moving fast */
   if(pose==="palm"){
     const vx=(a.palm.x-G.palmX)/Math.max(now-G.palmT,1)*1000;
@@ -1134,7 +1206,7 @@ let landmarker=null,detectCv=null,detectCtx=null,detectTimer=null,visionTried=fa
 async function loadVision(){
   if(visionTried)return landmarker;visionTried=true;
   const tries=[
-    {mod:"./vendor/vision_bundle.mjs",wasm:"./vendor/",model:"./vendor/hand_landmarker.task",label:"local"},
+    {mod:"./vendor/vision_bundle.js",wasm:"./vendor/",model:"./vendor/hand_landmarker.task",label:"local"},
     {mod:"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
      wasm:"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm/",
      model:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",label:"CDN"},
@@ -1210,6 +1282,28 @@ async function restartTracking(){
   setTrack("loading","Tracking: restarting…");
   await startTracking(videoEl);
 }
+async function testTracking(){
+  dashTestOut="Testing…";setTrack("loading","Tracking: test running…");
+  try{
+    if(!videoEl){dashTestOut="Test: camera is not started — open AR Mode, then Start camera.";setTrack("error","Tracking: camera not started");return dashTestOut}
+    const lm=await loadVision();
+    if(!lm){dashTestOut="Test failed: model did not load — "+(trackError||"unknown");return dashTestOut}
+    const ok=await waitForVideo(videoEl,8000);
+    if(!ok){dashTestOut="Test failed: camera stream never became ready.";setTrack("error","Tracking: camera not ready");return dashTestOut}
+    const cv=detectCv||document.createElement("canvas");cv.width=320;
+    cv.height=Math.max(180,Math.round(320*(videoEl.videoHeight||480)/(videoEl.videoWidth||640)));
+    const cx=cv.getContext("2d",{willReadFrequently:true});cx.drawImage(videoEl,0,0,cv.width,cv.height);
+    const res=lm.detectForVideo(cv,performance.now());
+    const n=res&&res.landmarks?res.landmarks.length:0;
+    if(n){detHands=res.landmarks;detTs=performance.now();
+      dashTestOut="Test: HAND FOUND ("+n+" hand"+(n>1?"s":"")+"). Tracking works — show your hand and move it.";
+      setTrack("ready","Tracking: test passed — hand found")}
+    else{dashTestOut="Test: model loaded and camera is live, but NO hand in frame — hold your open hand up in good light, then test again.";
+      setTrack("ready","Tracking: test ran — no hand")}
+    return dashTestOut;
+  }catch(e){trackError="test: "+shortErr(e);dashTestOut="Test failed: "+trackError;
+    setTrack("error","Tracking: test failed — "+trackError);return dashTestOut}
+}
 /* ---------- mouse / touch beam fallback ---------- */
 stage.addEventListener("pointermove",e=>{if(cursor.usingHand&&performance.now()-cursor.handSeen<1500)return;
   const r=stage.getBoundingClientRect();
@@ -1226,9 +1320,34 @@ function sizeCanvases(){
   redrawStrokes();
 }
 buddy.react=buddyReact;
+/* ---------- views: home / AR / VR / dashboard ---------- */
+function showView(v){S.view=v;document.body.dataset.view=v;
+  if(v!=="dash")$$(".panel").forEach(p=>p.classList.remove("open"));
+  if(v==="ar"&&!S.started)$("#camPrompt").classList.add("show");else $("#camPrompt").classList.remove("show")}
+function goHome(){if(S.cardboard){exitVR()}else showView("home")}
+function ensureDefaultWindows(){if(wins.size===0&&!store.get("layout",null)){
+  openApp("youtube",{x:Math.max(12,W()*0.06),y:76});
+  openApp("spotify",{x:Math.max(12,W()*0.56),y:110});
+  openApp("clock",{x:Math.max(12,W()*0.6),y:Math.max(320,H()-330)});}}
+function enterAR(){showView("ar");ensureDefaultWindows();if(S.started)toast("AR Mode — point, pinch, grab")}
+async function lockLandscape(){
+  try{const SO=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.ScreenOrientation;
+    if(SO){await SO.lock({orientation:"landscape"});return "plugin"}}catch(e){}
+  try{if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock("landscape");return "web"}}catch(e){}
+  document.body.classList.add("vr-rotated");return "css"}
+async function unlockOrientation(){
+  try{const SO=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.ScreenOrientation;
+    if(SO){try{await SO.unlock()}catch(e){}}}catch(e){}
+  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+  document.body.classList.remove("vr-rotated")}
+async function enterVR(){showView("vr");if(!S.cardboard)setCardboard(true);
+  const how=await lockLandscape();
+  if(how==="css")toast("Screen lock unavailable — rotate your phone sideways for VR",4200);
+  buddySay("VR view! Turn your head.",false)}
+async function exitVR(){if(S.cardboard)setCardboard(false);await unlockOrientation();showView("home")}
 /* ---------- start flow ---------- */
 function begin(demo){
-  if(S.started)return;S.started=true;$("#start").style.display="none";
+  if(S.started)return;S.started=true;$("#camPrompt").classList.remove("show");
   document.body.classList.add("started");
   const cu=$("#cushion");
   if(!cu.style.left){cu.style.left=clamp(W()-178,8,W()-142)+"px";
@@ -1236,22 +1355,24 @@ function begin(demo){
   buddy.x=buddy.tx=22;buddy.y=buddy.ty=Math.max(120,H()-238);
   cursor.visible=true;
   toast("Point the white beam • Pinch to tap • Hold pinch to grab • Fist 0.8s = menu",5200);
-  setTimeout(()=>{buddyReact("happy");buddySay("Hello! I'm your VisionVR buddy — the cape penguin!",true)},350);
+  setTimeout(()=>{buddyReact("happy");buddySay("Hello! I'm your NovaVR buddy — a real 3D penguin!",true)},350);
   setTimeout(()=>{if(!demo)buddySay("Show your hand — point, then pinch!",false)},4200);
   setTimeout(()=>buddySay("Drag my cushion anywhere — tap it and I'll sit facing the video!",false),9000);
 }
-$("#startDemo").onclick=()=>begin(true);
-$("#startCam").onclick=async()=>{
-  const err=$("#startErr");err.textContent="Starting camera…";
+$("#camSkip").onclick=()=>{setCam("off — demo mode");begin(true)};
+$("#camStart").onclick=async()=>{
+  const err=$("#camErr");err.textContent="Starting camera…";setCam("starting…");
   try{
     const stream=await navigator.mediaDevices.getUserMedia({
       video:{facingMode:{ideal:"environment"},width:{ideal:640},height:{ideal:480}},audio:false});
     const v=$("#cam");v.srcObject=stream;await v.play();S.camera=true;
     camW=v.videoWidth||640;camH=v.videoHeight||480;$("#room").style.display="none";
+    setCam("ready · 640×480");
     begin(false);startTracking(v);
   }catch(e){
-    err.textContent="Camera blocked or unavailable. Allow camera permission, or try without camera — everything still works with touch/mouse.";
-    $("#startCam").textContent="Retry camera";
+    setCam("failed — "+shortErr(e));
+    err.textContent="Camera blocked or unavailable ("+shortErr(e)+"). Allow camera permission, or continue without camera — everything still works with touch.";
+    $("#camStart").textContent="Retry camera";
   }
 };
 /* ---------- main loop: render only, 60fps, detection is separate ---------- */
@@ -1279,14 +1400,63 @@ function loop(now){
 buildDock();buildMenu();buildGestures();buildKbd();buildDrawBar();sizeCanvases();
 addEventListener("resize",()=>{sizeCanvases();wins.forEach(r=>place(r));
   buddy.x=buddy.tx=clamp(buddy.x,0,W()-118);buddy.y=buddy.ty=clamp(buddy.y,54,H()-180)});
-if(!restoreLayout()){
-  openApp("youtube",{x:Math.max(12,W()*0.06),y:76});
-  openApp("spotify",{x:Math.max(12,W()*0.56),y:110});
-  openApp("clock",{x:Math.max(12,W()*0.6),y:Math.max(320,H()-330)});
-}
+restoreLayout();
 restoreStickies();
 buddy.x=buddy.tx=22;buddy.y=buddy.ty=Math.max(120,H()-238);
 requestAnimationFrame(loop);
-setTimeout(()=>{if(!S.started)toast("Welcome back. Layout restored.",2600)},600);
+showView("home");checkNet();
+setTimeout(()=>{toast("Welcome to NovaVR — pick a section to begin.",2600)},600);
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+<script type="module">
+/* NovaVR buddy: REAL 3D penguin GLB (CC0, Mint Cartoon Penguin) — no image, no code shapes. */
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const st=window.__novaBuddyState||(window.__novaBuddyState={seated:false,watching:false,waddle:false,flail:false,bob:false,waveUntil:0,tilt:0,mood:"happy",pulse:0});
+const cv=document.getElementById('buddyCv');
+const bel=document.getElementById('buddy');
+let model=null,group=null,t=0,last=performance.now();
+window.__novaBuddy={ready:false,loading:true};
+try{
+  const renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setSize(118,140,false);
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(34,118/140,0.1,20);
+  cam.position.set(0,0.1,3.6);cam.lookAt(0,0,0);
+  scene.add(new THREE.AmbientLight(0xffffff,1.15));
+  const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(2,3,4);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x5ee7ff,0.8);rim.position.set(-2,1,-2);scene.add(rim);
+  group=new THREE.Group();scene.add(group);
+  new GLTFLoader().load('./penguin.glb',g=>{
+    model=g.scene;
+    const box=new THREE.Box3().setFromObject(model);
+    const size=new THREE.Vector3();box.getSize(size);
+    const sc=1.55/Math.max(size.y,0.001);
+    model.scale.setScalar(sc);
+    model.position.set(-box.getCenter(new THREE.Vector3()).x*sc,-box.min.y*sc+0.02,-box.getCenter(new THREE.Vector3()).z*sc);
+    group.add(model);
+    window.__novaBuddy={ready:true,loading:false};
+  },undefined,err=>{
+    window.__novaBuddy={ready:false,loading:false,error:String(err&&err.message||err)};
+    try{const c=cv.getContext('2d');c.clearRect(0,0,236,280);c.fillStyle='#fff';c.font='bold 15px system-ui';c.fillText('Buddy failed to load',18,140)}catch(e){}
+  });
+  (function tick(now){requestAnimationFrame(tick);
+    const dt=Math.min((now-last)/1000,0.05);last=now;t+=dt;
+    if(!model||!bel.offsetParent)return;
+    let ry=0,rz=0,py=0,sc=1;
+    if(st.seated){ry=Math.PI;py=-0.06}
+    else if(st.watching){ry=0.12}
+    else{ry=Math.sin(t*0.6)*0.10}
+    if(st.waddle)rz=Math.sin(t*9)*0.10;
+    if(st.flail){rz=Math.sin(t*16)*0.28;py=Math.abs(Math.sin(t*8))*0.12}
+    if(st.bob)py+=Math.abs(Math.sin(t*3.2))*0.07;
+    if(now<st.waveUntil){ry=Math.sin(t*6)*0.35;rz=Math.sin(t*6)*0.12}
+    if(st.pulse>0.01){sc=1+0.18*st.pulse;st.pulse=Math.max(0,st.pulse-dt*1.4)}
+    py+=Math.sin(t*1.8)*0.015;
+    group.rotation.set(0,ry,rz);group.position.y=py;group.scale.setScalar(sc);
+    renderer.render(scene,cam);
+  })(performance.now());
+}catch(e){window.__novaBuddy={ready:false,loading:false,error:String(e&&e.message||e)}}
 </script>
 </body></html>

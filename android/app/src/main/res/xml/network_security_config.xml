@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- VisionVR: HTTPS only. Cleartext (plain http) traffic is disabled. -->
+<!-- NovaVR: HTTPS only. Cleartext (plain http) traffic is disabled. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
