@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2D → 3D Demo</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1c2b4a,#070d1c 75%);font-family:system-ui,sans-serif}
+#ref{position:fixed;top:14px;left:14px;width:110px;border-radius:14px;border:2px solid rgba(255,255,255,.35);z-index:5}
+#tag{position:fixed;top:14px;right:16px;color:#cfe3ff;font-size:13px;letter-spacing:.15em;z-index:5;text-align:right}
+#hint{position:fixed;bottom:20px;left:0;right:0;text-align:center;color:#8fb3e8;font-size:13px;letter-spacing:.2em}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head>
+<body><img id="ref" src="ref.png"><div id="tag">2D IMAGE →<br>3D MODEL</div><div id="hint">drag to rotate · scroll / pinch to zoom · tap penguin</div>
+<script type="module">
+import * as THREE from 'three';
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;document.body.appendChild(r.domElement);
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
+cam.position.set(0,1.6,8.2);
+s.add(new THREE.HemisphereLight(0xdfeaff,0x223355,1.15));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(4,7,5);key.castShadow=true;s.add(key);
+const rim=new THREE.DirectionalLight(0x7fb2ff,1.4);rim.position.set(-5,3,-5);s.add(rim);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(3.4,48),new THREE.ShadowMaterial({opacity:.32}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-1.62;ground.receiveShadow=true;s.add(ground);
+const M=(c,rough=.85)=>new THREE.MeshPhysicalMaterial({color:c,roughness:rough,sheen:1,sheenRoughness:.6,sheenColor:new THREE.Color(0xbfd4ff)});
+const bodyC=M(0x7d94b8),bellyC=M(0xf6f1e7,.95),darkC=M(0x2b3448,.6),orange=M(0xf59b23,.55),capeC=M(0x2f6fd6,.7),bowC=M(0x3b82f6,.6);
+const P=new THREE.Group();s.add(P);
+function add(geo,mat,x,y,z,sx=1,sy=1,sz=1,parent=P){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);
+m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m;}
+const sph=new THREE.SphereGeometry(1,48,36);
+add(sph,bodyC,0,-0.15,0,1.18,1.42,1.02);                 // body
+add(sph,bellyC,0,-0.42,0.62,0.82,1.05,0.55);              // belly
+add(sph,bodyC,0,1.28,0.05,0.92,0.85,0.85);                // head
+add(sph,bellyC,0,1.14,0.58,0.66,0.6,0.45);                // face patch
+const eyeL=add(sph,darkC,-0.3,1.42,0.86,0.13,0.17,0.08),eyeR=add(sph,darkC,0.3,1.42,0.86,0.13,0.17,0.08);
+add(sph,new THREE.MeshBasicMaterial({color:0xffffff}),-0.26,1.5,0.93,0.045,0.045,0.02);
+add(sph,new THREE.MeshBasicMaterial({color:0xffffff}),0.34,1.5,0.93,0.045,0.045,0.02);
+const beak=add(new THREE.ConeGeometry(0.17,0.42,24),orange,0,1.18,0.95);beak.rotation.x=Math.PI/2+0.25;
+add(sph,M(0xffb3c6,.95),-0.55,1.12,0.72,0.16,0.1,0.06);   // blush
+add(sph,M(0xffb3c6,.95),0.55,1.12,0.72,0.16,0.1,0.06);
+const flipL=add(sph,bodyC,-1.22,0.05,0.1,0.3,0.85,0.45),flipR=add(sph,bodyC,1.22,0.05,0.1,0.3,0.85,0.45);
+flipL.rotation.z=0.35;flipR.rotation.z=-0.35;
+add(sph,orange,-0.42,-1.52,0.45,0.34,0.13,0.55);          // feet
+add(sph,orange,0.42,-1.52,0.45,0.34,0.13,0.55);
+// cape: curved cloth behind
+const capeGeo=new THREE.PlaneGeometry(2.5,3.1,24,24),pos=capeGeo.attributes.position;
+for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);
+pos.setZ(i,-Math.pow(Math.abs(x),1.6)*0.55-(1.55-y)*0.22);}
+capeGeo.computeVertexNormals();
+const cape=new THREE.Mesh(capeGeo,new THREE.MeshPhysicalMaterial({color:0x2f6fd6,roughness:.65,side:THREE.DoubleSide,sheen:1,sheenColor:new THREE.Color(0x9fc6ff)}));
+cape.position.set(0,0.15,-0.95);cape.castShadow=true;P.add(cape);
+// bow at neck
+const bow=new THREE.Group();bow.position.set(0,0.72,0.95);P.add(bow);
+const b1=add(new THREE.ConeGeometry(0.2,0.42,20),bowC,-0.24,0,0,1,1,0.55,bow);b1.rotation.z=Math.PI/2;
+const b2=add(new THREE.ConeGeometry(0.2,0.42,20),bowC,0.24,0,0,1,1,0.55,bow);b2.rotation.z=-Math.PI/2;
+add(sph,bowC,0,0,0.05,0.13,0.13,0.1,bow);
+let ry=0.5,trx=0.08,try_=0.5,rx=0.08,dist=8.2,drag=false,lx=0,ly=0,moved=0,jump=0,pinch=0;
+addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;ly=e.clientY});
+addEventListener('pointermove',e=>{if(!drag)return;moved+=Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly);
+try_+=(e.clientX-lx)*0.008;trx+=(e.clientY-ly)*0.005;trx=Math.max(-.5,Math.min(.7,trx));lx=e.clientX;ly=e.clientY});
+addEventListener('pointerup',()=>{drag=false;if(moved<8)jump=1});
+addEventListener('wheel',e=>{dist=Math.max(4.5,Math.min(13,dist+e.deltaY*0.01))});
+addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+if(pinch)dist=Math.max(4.5,Math.min(13,dist+(pinch-d)*0.02));pinch=d;}},{passive:true});
+addEventListener('touchend',()=>pinch=0);
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)});
+const clock=new THREE.Clock();
+function loop(){requestAnimationFrame(loop);const t=clock.elapsedTime;
+if(!drag)try_+=0.0035;ry+=(try_-ry)*0.07;rx+=(trx-rx)*0.07;
+jump*=0.94;const hop=Math.abs(Math.sin(t*9))*jump*0.7;
+P.rotation.set(rx,ry,Math.sin(t*1.6)*0.03);
+P.position.y=Math.sin(t*2)*0.05+hop;
+flipL.rotation.z=0.35+Math.sin(t*2.4)*0.14+jump*Math.sin(t*14)*0.7;
+flipR.rotation.z=-0.35-Math.sin(t*2.4)*0.14-jump*Math.sin(t*14)*0.7;
+const blink=(t%3.4)>3.28?0.12:1;eyeL.scale.y=0.17*blink;eyeR.scale.y=0.17*blink;
+cape.rotation.x=Math.sin(t*1.8)*0.05;
+cam.position.set(0,1.6,dist);cam.lookAt(0,0.1,0);
+r.render(s,cam);}
+loop();
+</script></body></html>
