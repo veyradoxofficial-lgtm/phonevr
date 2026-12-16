@@ -59,28 +59,28 @@ canvas{width:100%;height:200px;display:block}
 <section class="page on" id="page-dash"><h1>Channel dashboard</h1>
 <div class="card" style="text-align:center"><img id="avatar" style="width:92px;height:92px;border-radius:50%;object-fit:cover;background:#333">
 <div id="cname" style="font-size:18px;margin-top:10px">Channel</div><div class="muted" id="chandle">@channel</div>
-<div class="big" id="subs">0</div><div class="muted">Subscribers</div><div class="up" id="subsUp"></div></div>
-<div class="card"><h3>Latest video performance</h3><p class="muted" id="latestTitle"></p>
+<div class="big" id="subs">0</div><div class="muted">Total subscribers</div><div class="up" id="subsUp"></div></div>
+<div class="card"><h3>Latest published content</h3><p class="muted" id="latestTitle"></p>
 <img id="latestThumb" onclick="openVideo(0)" style="cursor:pointer" style="width:100%;border-radius:10px;margin:10px 0;aspect-ratio:16/9;object-fit:cover;background:#333;cursor:pointer">
 <table><tr><td>Views</td><td id="latestViews">…</td></tr>
 <tr><td>Likes</td><td id="latestLikes">…</td></tr></table></div>
 <div class="card"><h3>Channel analytics</h3><p class="muted">Last 28 days</p>
-<table><tr><td>Views</td><td id="views">…</td></tr>
-<tr><td>Watch time (hours)</td><td id="watch">…</td></tr>
+<table><tr><td>Watch time (hours)</td><td id="watch">…</td></tr>
+<tr><td>Views</td><td id="views">…</td></tr>
 <tr><td>Estimated revenue</td><td id="rev">…</td></tr></table></div>
 <div class="card"><h3>Latest comments</h3><p class="muted">Comments I haven't responded to</p><div id="dashComments"></div></div>
-<div class="card"><h3>Top content</h3><p class="muted">Last 28 days</p><div id="vids"></div></div>
+<div class="card"><h3>Latest published content</h3><p class="muted">Recently published</p><div id="vids"></div></div>
 </section>
 
-<section class="page" id="page-content"><h1>Content</h1><div class="tabs"><a class="on">Videos</a><a>Shorts</a><a>Live</a><a>Posts</a></div><div class="card" id="contentList"></div></section>
+<section class="page" id="page-content"><h1>Content</h1><div class="tabs" style="overflow-x:auto;white-space:nowrap"><a class="on">Videos</a><a>Shorts</a><a>Live</a><a>Posts</a><a>Playlists</a><a>Podcasts</a></div><div class="card" id="contentList"></div></section>
 
-<section class="page" id="page-analytics"><h1>Analytics</h1><div class="tabs"><a class="on">Overview</a><a>Content</a><a>Audience</a><a>Revenue</a></div>
+<section class="page" id="page-analytics"><h1>Analytics</h1><div class="tabs" style="overflow-x:auto;white-space:nowrap"><a class="on">Overview</a><a>Content</a><a>Audience</a><a>Revenue</a><a>Trends</a></div>
 <div class="card"><div class="muted">Views</div><div class="big" id="views2">…</div><div class="up" id="viewsUp"></div></div>
 <div class="card"><div class="muted">Watch time (hours)</div><div class="big" id="watch2">…</div></div>
-<div class="card"><div class="muted">Subscribers</div><div class="big" id="subs2">…</div><div class="up" id="subsUp2"></div></div>
+<div class="card"><div class="muted">Total subscribers</div><div class="big" id="subs2">…</div><div class="up" id="subsUp2"></div></div>
 <div class="card"><h3>Views graph</h3><canvas id="chart" width="640" height="220"></canvas></div></section>
 
-<section class="page" id="page-comments"><h1>Comments</h1><div class="card" id="commentList"></div></section>
+<section class="page" id="page-comments"><h1>Community</h1><div class="card" id="commentList"></div></section>
 
 <section class="page" id="page-earn"><h1>Earn</h1>
 <div class="card"><h3>Estimated revenue</h3><p class="muted">Last 28 days</p>
@@ -108,7 +108,7 @@ canvas{width:100%;height:200px;display:block}
 <a class="on" data-p="dash"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg></i>Dashboard</a>
 <a data-p="content"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></i>Content</a>
 <a data-p="analytics"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M5 20V10h3v10H5zm5.5 0V4h3v16h-3zM16 20v-7h3v7h-3z"/></svg></i>Analytics</a>
-<a data-p="comments"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 011 1v11a1 1 0 01-1 1H8l-5 4V4a1 1 0 011-1z"/></svg></i>Comments</a>
+<a data-p="comments"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 011 1v11a1 1 0 01-1 1H8l-5 4V4a1 1 0 011-1z"/></svg></i>Community</a>
 <a data-p="earn"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-1c-1.7-.3-3-1.3-3-3h2c0 .8.9 1.3 2 1.3s2-.5 2-1.2c0-.6-.4-1-2-1.4-2-.5-3-1.2-3-2.7 0-1.5 1.2-2.6 3-3V5h2v1c1.7.3 3 1.4 3 3h-2c0-.8-.9-1.3-2-1.3s-2 .5-2 1.2c0 .6.4 1 2 1.4 2 .5 3 1.2 3 2.7 0 1.5-1.2 2.6-3 3v1z"/></svg></i>Earn</a>
 </nav>
 
