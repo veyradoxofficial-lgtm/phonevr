@@ -1,139 +1,192 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator Studio — Motivation Dashboard</title>
+<title>Creator Studio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0f0f12;color:#f1f1f1;font-family:Roboto,system-ui,sans-serif}
-header{height:60px;background:#1a1a1f;border-bottom:1px solid #2c2c33;display:flex;align-items:center;gap:14px;padding:0 18px;position:sticky;top:0;z-index:9}
-.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ff3b30,#ff7a18);display:grid;place-items:center;font-weight:900;font-size:19px}
-header b{font-size:18px}header span{color:#9a9aa5;font-size:12px;display:block}
-.pill{margin-left:auto;background:#2a2118;color:#ffb020;border:1px solid #5a4318;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
-main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
-.card{background:#1a1a1f;border:1px solid #2c2c33;border-radius:16px;padding:20px}
-#paste{display:flex;gap:10px;flex-wrap:wrap}#paste input{flex:1;min-width:240px;background:#0f0f12;border:1px solid #3a3a44;color:#fff;border-radius:12px;padding:14px 16px;font-size:15px;outline:none}
-#paste button{background:#ff3b30;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-weight:800;font-size:15px;cursor:pointer}
-h1{font-size:26px;margin:26px 0 4px}.sub{color:#9a9aa5;margin:0 0 18px}
-.chan{display:flex;gap:16px;align-items:center}.chan img{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#333}
-.chan h2{margin:0;font-size:24px}.chan p{margin:4px 0 0;color:#9a9aa5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
-.stat .label{color:#9a9aa5;font-size:13px}.stat .num{font-size:32px;font-weight:800;margin:6px 0 2px}
-.up{color:#2ecc71;font-size:13px;font-weight:700}
-canvas{width:100%;height:260px;display:block}
-.row{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}@media(max-width:760px){.row{grid-template-columns:1fr}}
-.vid{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #2c2c33}.vid:last-child{border:0}
-.thumb{width:104px;height:60px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:24px}
-.vid b{font-size:14px;display:block}.vid span{color:#9a9aa5;font-size:12px}
-.bar{height:12px;background:#2c2c33;border-radius:99px;overflow:hidden;margin:10px 0 6px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3b30,#ffb020);border-radius:99px}
-.goal input{width:110px;background:#0f0f12;border:1px solid #3a3a44;color:#fff;border-radius:8px;padding:8px}
-.note{color:#777784;font-size:12px;margin-top:18px;text-align:center}
-#dash{display:none}
+*{box-sizing:border-box}body{margin:0;background:#0f0f0f;color:#f1f1f1;font-family:Roboto,Arial,system-ui,sans-serif}
+header{height:56px;background:#212121;display:flex;align-items:center;gap:16px;padding:0 16px;position:fixed;top:0;left:0;right:0;z-index:30;border-bottom:1px solid #303030}
+.burger{font-size:20px;color:#ddd;cursor:pointer;background:none;border:0}
+.logo{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.3px;white-space:nowrap}
+.logo .play{width:30px;height:21px;background:#ff0000;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:11px}
+.logo b{font-weight:500}.logo span{color:#aaa;font-weight:400}
+.search{flex:1;display:flex;justify-content:center}
+.search input{width:min(520px,60vw);background:#121212;border:1px solid #303030;color:#fff;border-radius:40px;padding:10px 18px;outline:none;font-size:14px}
+.create{background:#272727;border:1px solid #3a3a3a;color:#fff;border-radius:40px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+#accBtn{width:36px;height:36px;border-radius:50%;border:0;background:#7b2ff7;color:#fff;font-weight:800;cursor:pointer;overflow:hidden;padding:0;flex:none}
+#accBtn img{width:100%;height:100%;object-fit:cover}
+#accMenu{display:none;position:fixed;top:62px;right:14px;width:min(340px,92vw);background:#282828;border:1px solid #3a3a3a;border-radius:14px;padding:14px;z-index:40;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+aside{position:fixed;top:56px;left:0;bottom:0;width:232px;background:#212121;border-right:1px solid #303030;padding:14px 10px;overflow:auto;z-index:20}
+.chanbox{text-align:center;padding:8px 0 16px;border-bottom:1px solid #303030;margin-bottom:12px}
+.chanbox img{width:104px;height:104px;border-radius:50%;object-fit:cover;background:#333}
+.chanbox b{display:block;margin-top:10px;font-size:15px}.chanbox span{color:#aaa;font-size:12px}
+nav a{display:flex;gap:16px;align-items:center;padding:11px 14px;border-radius:10px;color:#e5e5e5;text-decoration:none;font-size:14px;cursor:pointer}
+nav a:hover{background:#303030}nav a.on{background:#3a3a3a;font-weight:600}
+main{margin:56px 0 0 232px;padding:26px 28px 70px;max-width:1280px}
+h1{font-size:25px;font-weight:500;margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:#212121;border:1px solid #303030;border-radius:14px;padding:20px}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:500}.muted{color:#aaa;font-size:13px}
+.big{font-size:30px;font-weight:500;margin:14px 0 2px}.up{color:#2ba640;font-size:13px;font-weight:600}
+canvas{width:100%;height:220px;display:block}
+.vid{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #303030}.vid:last-child{border:0}
+.thumb{width:110px;height:62px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:22px;color:#fff}
+.vid b{font-size:14px;display:block;font-weight:500}.vid span{color:#aaa;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:12px 8px;border-bottom:1px solid #303030;text-align:left}th{color:#aaa;font-weight:500}
+.bar{height:10px;background:#303030;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff0000,#ff7a18)}
+.pill{background:#2a2118;color:#ffb020;border:1px solid #5a4318;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+#pasteCard input{width:100%;background:#121212;border:1px solid #3a3a3a;color:#fff;border-radius:10px;padding:13px 15px;outline:none;margin:10px 0}
+.btn{background:#3ea6ff;color:#0f0f0f;border:0;border-radius:40px;padding:11px 20px;font-weight:700;cursor:pointer}
+section.page{display:none}section.page.on{display:block}
+@media(max-width:820px){aside{width:72px;padding:14px 6px}.chanbox img{width:46px;height:46px}.chanbox b,.chanbox span,nav a em{display:none}
+nav a{justify-content:center;padding:13px 0}main{margin-left:72px;padding:20px 14px 60px}.search{display:none}}
 </style></head><body>
-<header><div class="logo">▶</div><div><b>Creator Studio</b><span>Motivation Dashboard</span></div><div class="pill">DEMO DATA</div>
-<button id="accBtn" onclick="toggleAcc(event)" style="margin-left:12px;width:40px;height:40px;border-radius:50%;border:2px solid #3a3a44;background:#ff3b30;color:#fff;font-weight:800;font-size:17px;cursor:pointer;overflow:hidden;padding:0">+</button>
-<div id="accMenu" style="display:none;position:fixed;top:68px;right:14px;width:min(330px,92vw);background:#212127;border:1px solid #34343e;border-radius:16px;padding:14px;z-index:20;box-shadow:0 18px 50px rgba(0,0,0,.55)">
-<b style="font-size:15px">Accounts</b><div id="accList" style="margin-top:10px"></div>
-<div style="display:flex;gap:8px;margin-top:12px"><input id="accLink" placeholder="Channel link paste karo" style="flex:1;background:#0f0f12;border:1px solid #3a3a44;color:#fff;border-radius:10px;padding:11px;outline:none">
-<button onclick="addAcc()" style="background:#ff3b30;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer">＋ Add</button></div></div></header>
+<header><button class="burger">☰</button>
+<div class="logo"><div class="play">▶</div><b>Creator</b><span>Studio</span></div>
+<div class="search"><input placeholder="Search across your channel"></div>
+<span class="pill">DEMO</span><button class="create">＋ Create</button>
+<button id="accBtn" onclick="toggleAcc(event)">+</button>
+<div id="accMenu"><b>Accounts</b><div id="accList" style="margin-top:10px"></div>
+<div style="display:flex;gap:8px;margin-top:12px"><input id="accLink" placeholder="Channel link paste karo" style="flex:1;background:#121212;border:1px solid #3a3a3a;color:#fff;border-radius:10px;padding:11px;outline:none">
+<button onclick="addAcc()" style="background:#ff0000;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer">＋ Add</button></div></div>
+</header>
+<aside><div class="chanbox"><img id="avatar" alt=""><b id="cname">Your Channel</b><span id="chandle">@yourchannel</span></div>
+<nav id="nav">
+<a class="on" data-p="dash">▦ <em>Dashboard</em></a>
+<a data-p="content">▤ <em>Content</em></a>
+<a data-p="analytics">📈 <em>Analytics</em></a>
+<a data-p="comments">💬 <em>Comments</em></a>
+<a data-p="earn">💰 <em>Earn</em></a>
+<a data-p="goal">🎯 <em>My Goal</em></a>
+</nav></aside>
 <main>
-<div class="card"><b>Apne channel ka link paste kar bhai 👇</b>
-<p style="color:#9a9aa5;margin:6px 0 14px">Koi bhi YouTube channel link daal — tera studio khul jayega. Ye motivation ke liye hai, numbers demo hain, asli YouTube data nahi.</p>
-<div id="paste"><input id="link" placeholder="https://youtube.com/@yourchannel"><button onclick="openStudio()">Studio Kholo 🚀</button></div></div>
+<div class="card" id="pasteCard"><h3>Channel link paste kar bhai</h3>
+<p class="muted" style="margin:4px 0">Kisi bhi YouTube channel ka link daal, uska studio khul jayega. Motivation demo hai — numbers asli nahi.</p>
+<input id="link" placeholder="https://youtube.com/@yourchannel">
+<button class="btn" onclick="openStudio()">Studio Kholo</button></div>
 
-<div id="dash">
-<h1>Channel dashboard</h1><p class="sub">Last 28 din · aise hi lagega jab asli me hoga 🔥</p>
-<div class="card chan"><img id="avatar" alt=""><div><h2 id="cname">Channel</h2><p id="chandle">@channel</p></div>
-<div style="margin-left:auto;text-align:right"><div class="label" style="color:#9a9aa5;font-size:13px">Subscribers</div><div id="subs" style="font-size:34px;font-weight:800">0</div><div class="up" id="subsUp"></div></div></div>
+<section class="page on" id="page-dash"><h1 style="margin-top:24px">Channel dashboard</h1>
+<div class="cards">
+<div class="card"><h3>Latest video performance</h3><p class="muted" id="latestTitle"></p>
+<div class="thumb" id="latestThumb" style="width:100%;height:150px;margin:12px 0">▶</div>
+<table><tr><td>Views</td><td id="latestViews" style="text-align:right"></td></tr>
+<tr><td>Comments</td><td id="latestComments" style="text-align:right"></td></tr>
+<tr><td>Likes</td><td id="latestLikes" style="text-align:right"></td></tr></table></div>
+<div class="card"><h3>Channel analytics</h3><p class="muted">Last 28 days</p>
+<div class="big" id="subs">0</div><div class="muted">Subscribers</div><div class="up" id="subsUp"></div>
+<hr style="border-color:#303030;margin:16px 0">
+<table><tr><td>Views</td><td id="views" style="text-align:right"></td></tr>
+<tr><td>Watch time (hours)</td><td id="watch" style="text-align:right"></td></tr>
+<tr><td>Estimated revenue</td><td id="rev" style="text-align:right"></td></tr></table></div>
+<div class="card"><h3>Top content</h3><p class="muted">Last 28 days · Views</p><div id="vids"></div></div>
+</div></section>
 
-<div class="grid">
-<div class="card stat"><div class="label">Views</div><div class="num" id="views"></div><div class="up" id="viewsUp"></div></div>
-<div class="card stat"><div class="label">Watch time (hours)</div><div class="num" id="watch"></div><div class="up" id="watchUp"></div></div>
-<div class="card stat"><div class="label">Estimated revenue</div><div class="num" id="rev"></div><div class="up" id="revUp"></div></div>
-<div class="card stat"><div class="label">Impressions CTR</div><div class="num" id="ctr"></div><div class="up">▲ upar ja raha hai</div></div>
+<section class="page" id="page-content"><h1 style="margin-top:24px">Channel content</h1>
+<div class="card"><table><tr><th>Video</th><th>Visibility</th><th>Views</th><th>Comments</th><th>Likes</th></tr><tbody id="contentRows"></tbody></table></div></section>
+
+<section class="page" id="page-analytics"><h1 style="margin-top:24px">Channel analytics</h1>
+<div class="cards">
+<div class="card"><div class="muted">Views · Last 28 days</div><div class="big" id="views2"></div><div class="up" id="viewsUp"></div></div>
+<div class="card"><div class="muted">Watch time (hours)</div><div class="big" id="watch2"></div><div class="up">▲ badh raha hai</div></div>
+<div class="card"><div class="muted">Subscribers</div><div class="big" id="subs2"></div><div class="up" id="subsUp2"></div></div>
+<div class="card"><div class="muted">Impressions CTR</div><div class="big" id="ctr"></div><div class="up">▲ upar ja raha hai</div></div>
 </div>
+<div class="card" style="margin-top:18px"><h3>Views graph</h3><canvas id="chart" width="900" height="240"></canvas></div></section>
 
-<div class="row">
-<div class="card"><b>Views — last 28 days</b><canvas id="chart" width="720" height="260"></canvas></div>
-<div class="card goal"><b>🎯 Tera Goal</b>
-<p style="color:#9a9aa5;font-size:13px">Kitne subscribers ka target hai?</p>
-<input id="goalIn" type="number" value="100000"> <button onclick="setGoal()" style="background:#ff3b30;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer">Set</button>
-<div class="bar"><i id="goalBar" style="width:10%"></i></div>
-<div id="goalTxt" style="font-size:13px;color:#c9c9d2"></div>
-<p style="font-size:14px;margin-top:16px">💪 <i>"Har bade channel ne zero se shuru kiya tha. Tu bas rukna mat."</i></p></div>
-</div>
+<section class="page" id="page-comments"><h1 style="margin-top:24px">Comments</h1>
+<div class="card" id="commentList"></div></section>
 
-<div class="card" style="margin-top:14px"><b>Top content — last 28 days</b><div id="vids"></div></div>
-<p class="note">Ye ek motivation demo dashboard hai — YouTube se affiliated nahi, numbers asli nahi hain.</p>
-</div></main>
+<section class="page" id="page-earn"><h1 style="margin-top:24px">Earn</h1>
+<div class="cards"><div class="card"><h3>Estimated revenue</h3><p class="muted">Last 28 days</p>
+<div class="big" id="rev2"></div><div class="up" id="revUp"></div>
+<p class="muted" style="margin-top:14px">💪 Ek din ye number asli hoga bhai. Bas rukna mat.</p></div></div></section>
+
+<section class="page" id="page-goal"><h1 style="margin-top:24px">🎯 My Goal</h1>
+<div class="card"><p class="muted">Kitne subscribers ka target hai?</p>
+<input id="goalIn" type="number" value="100000" style="background:#121212;border:1px solid #3a3a3a;color:#fff;border-radius:10px;padding:11px;width:150px">
+<button class="btn" onclick="setGoal()">Set Goal</button>
+<div class="bar"><i id="goalBar" style="width:5%"></i></div><div id="goalTxt" class="muted"></div>
+<p style="margin-top:16px">💪 <i>"Har bade channel ne zero se shuru kiya tha."</i></p></div></section>
+
+<p class="muted" style="text-align:center;margin-top:26px;font-size:12px">Motivation demo dashboard — YouTube se affiliated nahi, numbers asli nahi hain.</p>
+</main>
 <script>
 let seed=7,curSubs=0;
 function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
-function fmt(n){if(n>=1e6)return(n/1e6).toFixed(2)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return Math.round(n)+''}
-function count(el,to,pre='',suf=''){const t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/1400);
-el.textContent=pre+fmt(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function fmt(n){n=Math.round(n);if(n>=1e6)return(n/1e6).toFixed(2)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return n+''}
+function count(el,to,pre=''){const t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/1300);
+el.textContent=pre+fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>{
+document.querySelectorAll('#nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on');
+document.querySelectorAll('section.page').forEach(s=>s.classList.remove('on'));
+document.getElementById('page-'+a.dataset.p).classList.add('on');window.scrollTo(0,0);});
 function setGoal(){const g=+document.getElementById('goalIn').value||100000;
 const pc=Math.min(100,curSubs/g*100);document.getElementById('goalBar').style.width=Math.max(2,pc)+'%';
-document.getElementById('goalTxt').textContent=fmt(curSubs)+' / '+fmt(g)+' subscribers ('+pc.toFixed(1)+'%) — bas '+fmt(Math.max(0,g-curSubs))+' aur bhai 🔥';}
-function openStudio(){const v=document.getElementById('link').value.trim();try{localStorage.setItem('lastChannel',v)}catch(e){}
-let handle='yourchannel';const m=v.match(/@([\w.\-]+)/);if(m)handle=m[1];
-else{const m2=v.match(/channel\/([\w\-]+)/);if(m2)handle=m2[1];else if(v)handle=v.replace(/^https?:\/\//,'').split('/')[0];}
+document.getElementById('goalTxt').textContent=fmt(curSubs)+' / '+fmt(g)+' subscribers ('+pc.toFixed(1)+'%) — bas '+fmt(Math.max(0,g-curSubs))+' aur 🔥';}
+const TITLES=['Maine 30 Din Me Ye Karke Dikhaya 😱','Nobody Told You This Secret…','Day 1 vs Day 100 — Shocking Result','Ye Galti Mat Karna!','100 Hours Challenge — Full Video'];
+const GRADS=['linear-gradient(135deg,#ff3b30,#ff7a18)','linear-gradient(135deg,#7b2ff7,#00c6ff)','linear-gradient(135deg,#11998e,#38ef7d)','linear-gradient(135deg,#fc4a1a,#f7b733)','linear-gradient(135deg,#232526,#414345)'];
+function handleOf(v){const m=(v||'').match(/@([\w.\-]+)/);return m?m[1]:(v||'yourchannel')}
+function openStudio(){const v=document.getElementById('link').value.trim();
+try{localStorage.setItem('lastChannel',v)}catch(e){}
+const handle=handleOf(v)||'yourchannel';
 seed=0;for(const c of handle)seed+=c.charCodeAt(0)*31;seed=seed||7;
-document.getElementById('dash').style.display='block';
 document.getElementById('cname').textContent=handle.replace(/[-_.]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 document.getElementById('chandle').textContent='@'+handle;
-const av=document.getElementById('avatar');
-av.src='https://unavatar.io/youtube/'+encodeURIComponent(handle);
-av.onerror=()=>{av.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="152" height="152"><rect width="152" height="152" fill="#ff3b30"/><text x="76" y="98" font-size="72" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">'+handle[0].toUpperCase()+'</text></svg>')};
+const av=document.getElementById('avatar');av.src='https://unavatar.io/youtube/'+encodeURIComponent(handle);
+av.onerror=()=>{av.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="208" height="208"><rect width="208" height="208" fill="#7b2ff7"/><text x="104" y="138" font-size="96" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">'+handle[0].toUpperCase()+'</text></svg>')};
 curSubs=Math.round(4000+rnd()*900000);
 const views=Math.round(curSubs*(6+rnd()*14)),watch=Math.round(views*(0.05+rnd()*0.08)),rev=Math.round(views*(0.004+rnd()*0.01));
-count(document.getElementById('subs'),curSubs);
-document.getElementById('subsUp').textContent='▲ +'+fmt(curSubs*0.04)+' last 28 days';
-count(document.getElementById('views'),views);document.getElementById('viewsUp').textContent='▲ '+(18+rnd()*60|0)+'% zyada pichhle mahine se';
-count(document.getElementById('watch'),watch);document.getElementById('watchUp').textContent='▲ '+(12+rnd()*45|0)+'% zyada';
-count(document.getElementById('rev'),rev,'$');document.getElementById('revUp').textContent='▲ '+(20+rnd()*70|0)+'% zyada';
+count(document.getElementById('subs'),curSubs);count(document.getElementById('subs2'),curSubs);
+const up='▲ +'+fmt(curSubs*0.04)+' last 28 days';
+document.getElementById('subsUp').textContent=up;document.getElementById('subsUp2').textContent=up;
+document.getElementById('views').textContent=fmt(views);count(document.getElementById('views2'),views);
+document.getElementById('viewsUp').textContent='▲ '+(18+rnd()*60|0)+'% zyada pichhle mahine se';
+document.getElementById('watch').textContent=fmt(watch);count(document.getElementById('watch2'),watch);
+document.getElementById('rev').textContent='$'+fmt(rev);count(document.getElementById('rev2'),rev,'$');
+document.getElementById('revUp').textContent='▲ '+(20+rnd()*70|0)+'% zyada';
 document.getElementById('ctr').textContent=(6+rnd()*7).toFixed(1)+'%';
-const titles=['Maine 30 Din Me Ye Karke Dikhaya 😱','Nobody Told You This Secret…','Day 1 vs Day 100 — Shocking Result','Ye Galti Mat Karna!','100 Hours Challenge — Full Video'];
-const grads=['linear-gradient(135deg,#ff3b30,#ff7a18)','linear-gradient(135deg,#7b2ff7,#00c6ff)','linear-gradient(135deg,#11998e,#38ef7d)','linear-gradient(135deg,#fc4a1a,#f7b733)','linear-gradient(135deg,#232526,#414345)'];
-document.getElementById('vids').innerHTML=titles.map((t,i)=>'<div class="vid"><div class="thumb" style="background:'+grads[i]+'">▶</div><div><b>'+t+'</b><span>'+fmt(views*(0.32-i*0.05))+' views · CTR '+(7+rnd()*6).toFixed(1)+'%</span></div><div style="margin-left:auto" class="up">▲</div></div>').join('');
-drawChart();setGoal();
-document.getElementById('dash').scrollIntoView({behavior:'smooth'});}
+document.getElementById('latestTitle').textContent=TITLES[0];
+document.getElementById('latestThumb').style.background=GRADS[0];
+document.getElementById('latestViews').textContent=fmt(views*0.32);
+document.getElementById('latestComments').textContent=fmt(views*0.004);
+document.getElementById('latestLikes').textContent=fmt(views*0.021);
+document.getElementById('vids').innerHTML=TITLES.map((t,i)=>'<div class="vid"><div class="thumb" style="background:'+GRADS[i]+'">▶</div><div><b>'+t+'</b><span>'+fmt(views*(0.32-i*0.05))+' views</span></div></div>').join('');
+document.getElementById('contentRows').innerHTML=TITLES.map((t,i)=>'<tr><td><div style="display:flex;gap:12px;align-items:center"><div class="thumb" style="background:'+GRADS[i]+';width:96px;height:54px">▶</div><b style="font-weight:500">'+t+'</b></div></td><td>🌐 Public</td><td>'+fmt(views*(0.32-i*0.05))+'</td><td>'+fmt(views*0.004/(i+1))+'</td><td>'+fmt(views*0.021/(i+1))+'</td></tr>').join('');
+const comms=[['Rahul Kumar','Bhai ye video dekh ke motivation mil gaya 🔥'],['Sneha Verma','Editing level next hai, keep it up!'],['Arjun Singh','Next video kab aayega? Waiting…'],['Priya Sharma','Subscribed! Aise hi mehnat karte raho 💪']];
+document.getElementById('commentList').innerHTML=comms.map(c=>'<div class="vid"><div class="thumb" style="width:44px;height:44px;border-radius:50%;background:#7b2ff7;font-size:17px;font-weight:800">'+c[0][0]+'</div><div><b>@'+c[0].replace(' ','')+' <span>· 2 hours ago</span></b><span style="color:#e5e5e5;font-size:14px">'+c[1]+'</span></div></div>').join('');
+drawChart();setGoal();afterOpen(v,handle);}
 function drawChart(){const c=document.getElementById('chart'),x=c.getContext('2d'),W=c.width,H=c.height;
 x.clearRect(0,0,W,H);const pts=[];let v=0.25;
 for(let i=0;i<28;i++){v=Math.min(0.95,Math.max(0.08,v+(rnd()-0.36)*0.09));pts.push(v)}
 const px=i=>30+i*(W-50)/27,py=p=>H-25-p*(H-55);
-x.strokeStyle='#2c2c33';for(let i=0;i<4;i++){x.beginPath();x.moveTo(25,25+i*(H-50)/3);x.lineTo(W-15,25+i*(H-50)/3);x.stroke()}
-const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,59,48,.45)');g.addColorStop(1,'rgba(255,59,48,0)');
+x.strokeStyle='#303030';for(let i=0;i<4;i++){x.beginPath();x.moveTo(25,25+i*(H-50)/3);x.lineTo(W-15,25+i*(H-50)/3);x.stroke()}
+const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(62,166,255,.4)');g.addColorStop(1,'rgba(62,166,255,0)');
 x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
 x.lineTo(px(27),H-25);x.lineTo(px(0),H-25);x.closePath();x.fillStyle=g;x.fill();
 x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
-x.strokeStyle='#ff3b30';x.lineWidth=3;x.lineJoin='round';x.stroke();
+x.strokeStyle='#3ea6ff';x.lineWidth=3;x.lineJoin='round';x.stroke();
 x.fillStyle='#fff';x.beginPath();x.arc(px(27),py(pts[27]),5,0,7);x.fill();}
-document.getElementById('link').addEventListener('keydown',e=>{if(e.key==='Enter')openStudio()});
 function getAccs(){try{return JSON.parse(localStorage.getItem('channels')||'[]')}catch(e){return[]}}
 function saveAccs(a){try{localStorage.setItem('channels',JSON.stringify(a))}catch(e){}}
-function handleOf(v){const m=v.match(/@([\w.\-]+)/);return m?m[1]:v}
+function afterOpen(v,handle){if(v){const a=getAccs();if(!a.includes(v)){a.push(v);saveAccs(a);}}
+const btn=document.getElementById('accBtn');
+btn.innerHTML='<img src="https://unavatar.io/youtube/'+encodeURIComponent(handle)+'" onerror="this.parentNode.textContent=\''+(handle[0]||'+').toUpperCase()+'\'">';}
 function renderAccs(){const a=getAccs(),cur=document.getElementById('link').value;
-document.getElementById('accList').innerHTML=a.length?a.map((v,i)=>{
-const hd=handleOf(v),active=v===cur;
-return '<div onclick="switchAcc('+i+')" style="display:flex;gap:11px;align-items:center;padding:9px;border-radius:12px;cursor:pointer;background:'+(active?'#2e2e38':'transparent')+'">'
-+'<img src="https://unavatar.io/youtube/'+encodeURIComponent(hd)+'" onerror="this.style.display=\'none\'" style="width:38px;height:38px;border-radius:50%;object-fit:cover;background:#444">'
-+'<div style="flex:1;min-width:0"><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+hd+'</b><span style="color:#9a9aa5;font-size:12px">@'+hd+(active?' · current':'')+'</span></div>'
+document.getElementById('accList').innerHTML=a.length?a.map((v,i)=>{const hd=handleOf(v),active=v===cur;
+return '<div onclick="switchAcc('+i+')" style="display:flex;gap:11px;align-items:center;padding:9px;border-radius:12px;cursor:pointer;background:'+(active?'#3a3a3a':'transparent')+'">'
++'<img src="https://unavatar.io/youtube/'+encodeURIComponent(hd)+'" onerror="this.style.visibility=\'hidden\'" style="width:38px;height:38px;border-radius:50%;object-fit:cover;background:#444">'
++'<div style="flex:1;min-width:0"><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+hd+'</b><span style="color:#aaa;font-size:12px">@'+hd+(active?' · current':'')+'</span></div>'
 +'<span onclick="event.stopPropagation();delAcc('+i+')" style="color:#888;padding:4px 8px">✕</span></div>'}).join('')
-:'<p style="color:#9a9aa5;font-size:13px;margin:4px 0">Abhi koi channel add nahi hai. Neeche link daal ke Add kar.</p>';}
+:'<p style="color:#aaa;font-size:13px;margin:4px 0">Abhi koi channel add nahi hai. Neeche link daal ke Add kar.</p>';}
 function toggleAcc(e){e.stopPropagation();const m=document.getElementById('accMenu');
-m.style.display=m.style.display==='none'?'block':'none';renderAccs();}
+m.style.display=m.style.display==='none'||!m.style.display?'block':'none';renderAccs();}
 document.addEventListener('click',e=>{const m=document.getElementById('accMenu');
 if(m.style.display==='block'&&!m.contains(e.target))m.style.display='none';});
 function addAcc(){const v=document.getElementById('accLink').value.trim();if(!v)return;
-const a=getAccs();if(!a.includes(v))a.push(v);saveAccs(a);
 document.getElementById('accLink').value='';document.getElementById('link').value=v;
 document.getElementById('accMenu').style.display='none';openStudio();}
-function switchAcc(i){const a=getAccs();document.getElementById('link').value=a[i];
+function switchAcc(i){document.getElementById('link').value=getAccs()[i];
 document.getElementById('accMenu').style.display='none';openStudio();}
 function delAcc(i){const a=getAccs();a.splice(i,1);saveAccs(a);renderAccs();}
 document.getElementById('accLink').addEventListener('keydown',e=>{if(e.key==='Enter')addAcc()});
-const _open=openStudio;openStudio=function(){_open();
-const v=document.getElementById('link').value.trim();
-if(v){const a=getAccs();if(!a.includes(v)){a.push(v);saveAccs(a);}}
-const hd=handleOf(v),btn=document.getElementById('accBtn');
-btn.innerHTML='<img src="https://unavatar.io/youtube/'+encodeURIComponent(hd)+'" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.textContent=\''+(hd[0]||'+').toUpperCase()+'\'">';};
-try{const last=localStorage.getItem('lastChannel');if(last){document.getElementById('link').value=last;openStudio();}}catch(e){}
+document.getElementById('link').addEventListener('keydown',e=>{if(e.key==='Enter')openStudio()});
+try{const last=localStorage.getItem('lastChannel');if(last){document.getElementById('link').value=last;}}catch(e){}
+openStudio();
 </script></body></html>
