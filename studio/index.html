@@ -2,8 +2,8 @@
 <title>Studio</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#0f0f0f;color:#f1f1f1;font-family:Roboto,Arial,system-ui,sans-serif;padding-bottom:74px}
-header{height:54px;background:#212121;display:flex;align-items:center;gap:12px;padding:0 14px;position:sticky;top:0;z-index:30}
+body{margin:0;background:#f9f9f9;color:#0f0f0f;font-family:Roboto,Arial,system-ui,sans-serif;padding-bottom:74px}
+header{height:54px;background:#fff;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;gap:12px;padding:0 14px;position:sticky;top:0;z-index:30}
 .logo{display:flex;align-items:center;gap:7px;font-size:17px}
 .play{width:29px;height:20px;background:#ff0000;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:10px}
 .logo b{font-weight:500}.logo span{color:#aaa}
@@ -12,35 +12,35 @@ header{height:54px;background:#212121;display:flex;align-items:center;gap:12px;p
 #accBtn img{width:100%;height:100%;object-fit:cover}
 main{padding:16px 14px 30px;max-width:640px;margin:0 auto}
 h1{font-size:22px;font-weight:500;margin:4px 0 16px}
-.card{background:#212121;border:1px solid #2e2e2e;border-radius:14px;padding:16px;margin-bottom:14px}
-.card h3{margin:0 0 3px;font-size:15px;font-weight:500}.muted{color:#aaa;font-size:12.5px}
+.card{background:#fff;border:1px solid #e5e5e5;box-shadow:0 1px 2px rgba(0,0,0,.05);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 3px;font-size:15px;font-weight:500}.muted{color:#606060;font-size:12.5px}
 .big{font-size:28px;margin:12px 0 2px}.up{color:#2ba640;font-size:12.5px;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:14px}td{padding:11px 2px;border-bottom:1px solid #2e2e2e}td:last-child{text-align:right}
-.vid{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #2e2e2e}.vid:last-child{border:0}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:11px 2px;border-bottom:1px solid #e5e5e5}td:last-child{text-align:right}
+.vid{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e5e5e5}.vid:last-child{border:0}
 .thumb{width:104px;height:59px;border-radius:8px;object-fit:cover;flex:none;background:#333}
-.vid b{font-size:13.5px;font-weight:500;display:block;line-height:1.35}.vid span{color:#aaa;font-size:12px}
-nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#212121;border-top:1px solid #2e2e2e;display:flex;z-index:30}
-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#aaa;font-size:11px;cursor:pointer}
-nav a i{font-style:normal;font-size:20px}nav a.on{color:#fff}
+.vid b{font-size:13.5px;font-weight:500;display:block;line-height:1.35}.vid span{color:#606060;font-size:12px}
+nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid #e5e5e5;display:flex;z-index:30}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#606060;font-size:11px;cursor:pointer}
+nav a i{font-style:normal;font-size:20px}nav a.on{color:#0f0f0f}
 section.page{display:none}section.page.on{display:block}
 canvas{width:100%;height:200px;display:block}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.sheet{background:#282828;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 20px 30px}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 20px 30px}
 .sheet h2{margin:0 0 6px;font-size:19px;font-weight:500}
-.sheet input{width:100%;background:#121212;border:1px solid #3a3a3a;color:#fff;border-radius:10px;padding:14px;outline:none;margin:14px 0;font-size:15px}
+.sheet input{width:100%;background:#fff;border:1px solid #ccc;color:#0f0f0f;border-radius:10px;padding:14px;outline:none;margin:14px 0;font-size:15px}
 .btn{width:100%;background:#3ea6ff;color:#0f0f0f;border:0;border-radius:40px;padding:14px;font-weight:700;font-size:15px;cursor:pointer}
 .ghost{width:100%;background:none;border:0;color:#3ea6ff;padding:12px;font-weight:600;cursor:pointer}
 #loginScreen{text-align:center;padding:70px 24px}
 #loginScreen .play{width:74px;height:52px;border-radius:14px;font-size:24px;margin:0 auto 20px}
 #loginScreen h2{font-weight:500;font-size:24px;margin:0 0 8px}
-#accMenu{display:none;position:fixed;top:60px;right:12px;width:min(320px,92vw);background:#282828;border:1px solid #3a3a3a;border-radius:14px;padding:12px;z-index:40;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#accMenu{display:none;position:fixed;top:60px;right:12px;width:min(320px,92vw);background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:12px;z-index:40;box-shadow:0 18px 50px rgba(0,0,0,.6)}
 .acc{display:flex;gap:11px;align-items:center;padding:9px;border-radius:12px;cursor:pointer}
 .acc img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#444}
 #refreshBar{text-align:center;color:#3ea6ff;font-size:13px;height:0;overflow:hidden;transition:height .25s}
 .spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.bar{height:10px;background:#303030;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff0000,#ff7a18)}
-.tabs{display:flex;gap:22px;border-bottom:1px solid #2e2e2e;margin-bottom:14px}.tabs a{padding:10px 2px;color:#aaa;font-size:14px;cursor:pointer}.tabs a.on{color:#fff;border-bottom:2px solid #fff;font-weight:600}
+.bar{height:10px;background:#e5e5e5;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff0000,#ff7a18)}
+.tabs{display:flex;gap:22px;border-bottom:1px solid #e5e5e5;margin-bottom:14px}.tabs a{padding:10px 2px;color:#606060;font-size:14px;cursor:pointer}.tabs a.on{color:#0f0f0f;border-bottom:2px solid #0f0f0f;font-weight:600}
 </style></head><body>
 <header><div class="logo"><svg width="32" height="23" viewBox="0 0 32 23"><rect width="32" height="23" rx="6" fill="#ff0000"/><path d="M13 6.5v10l9-5z" fill="#fff"/></svg><b>Creator</b><span>Studio</span></div>
 <div class="hicons"><span onclick="openLogin()" style="cursor:pointer;font-size:24px;line-height:1">＋</span><span onclick="refresh()" style="cursor:pointer" title="Refresh">↻</span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 10-.7.7l.3.3v.8L20 21.5 21.5 20zm-6 0a4.5 4.5 0 110-9 4.5 4.5 0 010 9z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 002.5-2.5h-5A2.5 2.5 0 0012 22zm7-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a2.5 2.5 0 10-5 0v.7C6.6 5.4 5 7.9 5 11v5l-2 2v1h18v-1z"/></svg>
@@ -75,7 +75,7 @@ canvas{width:100%;height:200px;display:block}
 <section class="page" id="page-content"><h1>Content</h1><div class="tabs" style="overflow-x:auto;white-space:nowrap"><a class="on">Videos</a><a>Shorts</a><a>Live</a><a>Posts</a><a>Playlists</a><a>Podcasts</a></div><div class="card" id="contentList"></div></section>
 
 <section class="page" id="page-analytics"><h1>Analytics</h1><div class="tabs" style="overflow-x:auto;white-space:nowrap"><a class="on">Overview</a><a>Content</a><a>Audience</a><a>Revenue</a><a>Trends</a></div>
-<div style="display:flex;gap:8px;margin-bottom:14px;overflow-x:auto"><span style="background:#f1f1f1;color:#0f0f0f;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600">All</span><span style="background:#272727;border-radius:8px;padding:7px 14px;font-size:13px">Videos</span><span style="background:#272727;border-radius:8px;padding:7px 14px;font-size:13px">Shorts</span><span style="background:#272727;border-radius:8px;padding:7px 14px;font-size:13px">Live</span><span style="background:#272727;border-radius:8px;padding:7px 14px;font-size:13px">Posts</span></div>
+<div style="display:flex;gap:8px;margin-bottom:14px;overflow-x:auto"><span style="background:#0f0f0f;color:#fff;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600">All</span><span style="background:#f2f2f2;border-radius:8px;padding:7px 14px;font-size:13px">Videos</span><span style="background:#f2f2f2;border-radius:8px;padding:7px 14px;font-size:13px">Shorts</span><span style="background:#f2f2f2;border-radius:8px;padding:7px 14px;font-size:13px">Live</span><span style="background:#f2f2f2;border-radius:8px;padding:7px 14px;font-size:13px">Posts</span></div>
 <div class="card"><div class="muted">Views</div><div class="big" id="views2">…</div><div class="up" id="viewsUp"></div></div>
 <div class="card"><div class="muted">Watch time (hours)</div><div class="big" id="watch2">…</div></div>
 <div class="card"><div class="muted">Total subscribers</div><div class="big" id="subs2">…</div><div class="up" id="subsUp2"></div></div>
@@ -140,7 +140,7 @@ document.addEventListener('click',e=>{const m=document.getElementById('accMenu')
 if(m.style.display==='block'&&!m.contains(e.target))m.style.display='none';});
 function renderAccs(){const a=getAccs();
 document.getElementById('accList').innerHTML=a.map((v,i)=>{const hd=handleOf(v);
-return '<div class="acc" onclick="switchAcc('+i+')" style="background:'+(v===curLink?'#3a3a3a':'transparent')+'">'
+return '<div class="acc" onclick="switchAcc('+i+')" style="background:'+(v===curLink?'#f2f2f2':'transparent')+'">'
 +'<img src="https://unavatar.io/youtube/'+encodeURIComponent(hd)+'" onerror="this.style.visibility=\'hidden\'">'
 +'<div style="flex:1;min-width:0"><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+hd+'</b>'
 +'<span class="muted">@'+hd+(v===curLink?' · current':'')+'</span></div>'
@@ -173,8 +173,8 @@ document.getElementById('chandle').textContent='@'+handle;
 const av=document.getElementById('avatar');av.src='https://unavatar.io/youtube/'+encodeURIComponent(handle);
 document.getElementById('accBtn').innerHTML='<img src="https://unavatar.io/youtube/'+encodeURIComponent(handle)+'" onerror="this.parentNode.textContent=\''+(handle[0]||'+').toUpperCase()+'\'">';
 const comms=[['RahulKumar','Bhai ye video dekh ke motivation mil gaya'],['SnehaVerma','Editing level next hai, keep it up!'],['ArjunSingh','Next video kab aayega? Waiting…'],['PriyaSharma','Subscribed! Aise hi mehnat karte raho ']];
-document.getElementById('dashComments').innerHTML=comms.slice(0,2).map(c=>'<div class="vid"><div class="thumb" style="width:42px;height:42px;border-radius:50%;background:#7b2ff7;display:grid;place-items:center;font-weight:800">'+c[0][0]+'</div><div><b>@'+c[0]+' <span>· 2 hours ago</span></b><span style="color:#e5e5e5;font-size:13.5px">'+c[1]+'</span></div></div>').join('');
-document.getElementById('commentList').innerHTML=comms.map(c=>'<div class="vid"><div class="thumb" style="width:42px;height:42px;border-radius:50%;background:#7b2ff7;display:grid;place-items:center;font-weight:800">'+c[0][0]+'</div><div><b>@'+c[0]+' <span>· 2 hours ago</span></b><span style="color:#e5e5e5;font-size:13.5px">'+c[1]+'</span></div></div>').join('');
+document.getElementById('dashComments').innerHTML=comms.slice(0,2).map(c=>'<div class="vid"><div class="thumb" style="width:42px;height:42px;border-radius:50%;background:#7b2ff7;display:grid;place-items:center;font-weight:800">'+c[0][0]+'</div><div><b>@'+c[0]+' <span>· 2 hours ago</span></b><span style="color:#0f0f0f;font-size:13.5px">'+c[1]+'</span></div></div>').join('');
+document.getElementById('commentList').innerHTML=comms.map(c=>'<div class="vid"><div class="thumb" style="width:42px;height:42px;border-radius:50%;background:#7b2ff7;display:grid;place-items:center;font-weight:800">'+c[0][0]+'</div><div><b>@'+c[0]+' <span>· 2 hours ago</span></b><span style="color:#0f0f0f;font-size:13.5px">'+c[1]+'</span></div></div>').join('');
 try{
  let cid=null;const m=link.match(/channel\/(UC[\w-]+)/);if(m)cid=m[1];
  try{cid=cid||localStorage.getItem('cid_'+handle)}catch(e){}
@@ -227,7 +227,7 @@ function drawChart(n){const c=document.getElementById('chart'),x=c.getContext('2
 x.clearRect(0,0,W,H);let seed=curSubs%997||7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
 const pts=[];let v=0.3;for(let i=0;i<28;i++){v=Math.min(.95,Math.max(.08,v+(rnd()-.36)*.09));pts.push(v)}
 const px=i=>24+i*(W-40)/27,py=p=>H-20-p*(H-45);
-x.strokeStyle='#2e2e2e';for(let i=0;i<4;i++){x.beginPath();x.moveTo(20,20+i*(H-40)/3);x.lineTo(W-12,20+i*(H-40)/3);x.stroke()}
+x.strokeStyle='#e5e5e5';for(let i=0;i<4;i++){x.beginPath();x.moveTo(20,20+i*(H-40)/3);x.lineTo(W-12,20+i*(H-40)/3);x.stroke()}
 const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(167,139,250,.4)');g.addColorStop(1,'rgba(167,139,250,0)');
 x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
 x.lineTo(px(27),H-20);x.lineTo(px(0),H-20);x.closePath();x.fillStyle=g;x.fill();
