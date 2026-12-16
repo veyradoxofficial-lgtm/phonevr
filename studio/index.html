@@ -27,7 +27,12 @@ canvas{width:100%;height:260px;display:block}
 .note{color:#777784;font-size:12px;margin-top:18px;text-align:center}
 #dash{display:none}
 </style></head><body>
-<header><div class="logo">▶</div><div><b>Creator Studio</b><span>Motivation Dashboard</span></div><div class="pill">DEMO DATA</div></header>
+<header><div class="logo">▶</div><div><b>Creator Studio</b><span>Motivation Dashboard</span></div><div class="pill">DEMO DATA</div>
+<button id="accBtn" onclick="toggleAcc(event)" style="margin-left:12px;width:40px;height:40px;border-radius:50%;border:2px solid #3a3a44;background:#ff3b30;color:#fff;font-weight:800;font-size:17px;cursor:pointer;overflow:hidden;padding:0">+</button>
+<div id="accMenu" style="display:none;position:fixed;top:68px;right:14px;width:min(330px,92vw);background:#212127;border:1px solid #34343e;border-radius:16px;padding:14px;z-index:20;box-shadow:0 18px 50px rgba(0,0,0,.55)">
+<b style="font-size:15px">Accounts</b><div id="accList" style="margin-top:10px"></div>
+<div style="display:flex;gap:8px;margin-top:12px"><input id="accLink" placeholder="Channel link paste karo" style="flex:1;background:#0f0f12;border:1px solid #3a3a44;color:#fff;border-radius:10px;padding:11px;outline:none">
+<button onclick="addAcc()" style="background:#ff3b30;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer">＋ Add</button></div></div></header>
 <main>
 <div class="card"><b>Apne channel ka link paste kar bhai 👇</b>
 <p style="color:#9a9aa5;margin:6px 0 14px">Koi bhi YouTube channel link daal — tera studio khul jayega. Ye motivation ke liye hai, numbers demo hain, asli YouTube data nahi.</p>
@@ -102,5 +107,33 @@ x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
 x.strokeStyle='#ff3b30';x.lineWidth=3;x.lineJoin='round';x.stroke();
 x.fillStyle='#fff';x.beginPath();x.arc(px(27),py(pts[27]),5,0,7);x.fill();}
 document.getElementById('link').addEventListener('keydown',e=>{if(e.key==='Enter')openStudio()});
+function getAccs(){try{return JSON.parse(localStorage.getItem('channels')||'[]')}catch(e){return[]}}
+function saveAccs(a){try{localStorage.setItem('channels',JSON.stringify(a))}catch(e){}}
+function handleOf(v){const m=v.match(/@([\w.\-]+)/);return m?m[1]:v}
+function renderAccs(){const a=getAccs(),cur=document.getElementById('link').value;
+document.getElementById('accList').innerHTML=a.length?a.map((v,i)=>{
+const hd=handleOf(v),active=v===cur;
+return '<div onclick="switchAcc('+i+')" style="display:flex;gap:11px;align-items:center;padding:9px;border-radius:12px;cursor:pointer;background:'+(active?'#2e2e38':'transparent')+'">'
++'<img src="https://unavatar.io/youtube/'+encodeURIComponent(hd)+'" onerror="this.style.display=\'none\'" style="width:38px;height:38px;border-radius:50%;object-fit:cover;background:#444">'
++'<div style="flex:1;min-width:0"><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+hd+'</b><span style="color:#9a9aa5;font-size:12px">@'+hd+(active?' · current':'')+'</span></div>'
++'<span onclick="event.stopPropagation();delAcc('+i+')" style="color:#888;padding:4px 8px">✕</span></div>'}).join('')
+:'<p style="color:#9a9aa5;font-size:13px;margin:4px 0">Abhi koi channel add nahi hai. Neeche link daal ke Add kar.</p>';}
+function toggleAcc(e){e.stopPropagation();const m=document.getElementById('accMenu');
+m.style.display=m.style.display==='none'?'block':'none';renderAccs();}
+document.addEventListener('click',e=>{const m=document.getElementById('accMenu');
+if(m.style.display==='block'&&!m.contains(e.target))m.style.display='none';});
+function addAcc(){const v=document.getElementById('accLink').value.trim();if(!v)return;
+const a=getAccs();if(!a.includes(v))a.push(v);saveAccs(a);
+document.getElementById('accLink').value='';document.getElementById('link').value=v;
+document.getElementById('accMenu').style.display='none';openStudio();}
+function switchAcc(i){const a=getAccs();document.getElementById('link').value=a[i];
+document.getElementById('accMenu').style.display='none';openStudio();}
+function delAcc(i){const a=getAccs();a.splice(i,1);saveAccs(a);renderAccs();}
+document.getElementById('accLink').addEventListener('keydown',e=>{if(e.key==='Enter')addAcc()});
+const _open=openStudio;openStudio=function(){_open();
+const v=document.getElementById('link').value.trim();
+if(v){const a=getAccs();if(!a.includes(v)){a.push(v);saveAccs(a);}}
+const hd=handleOf(v),btn=document.getElementById('accBtn');
+btn.innerHTML='<img src="https://unavatar.io/youtube/'+encodeURIComponent(hd)+'" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.textContent=\''+(hd[0]||'+').toUpperCase()+'\'">';};
 try{const last=localStorage.getItem('lastChannel');if(last){document.getElementById('link').value=last;openStudio();}}catch(e){}
 </script></body></html>
