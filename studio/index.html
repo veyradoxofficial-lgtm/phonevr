@@ -43,7 +43,7 @@ canvas{width:100%;height:200px;display:block}
 .tabs{display:flex;gap:22px;border-bottom:1px solid #2e2e2e;margin-bottom:14px}.tabs a{padding:10px 2px;color:#aaa;font-size:14px;cursor:pointer}.tabs a.on{color:#fff;border-bottom:2px solid #fff;font-weight:600}
 </style></head><body>
 <header><div class="logo"><svg width="32" height="23" viewBox="0 0 32 23"><rect width="32" height="23" rx="6" fill="#ff0000"/><path d="M13 6.5v10l9-5z" fill="#fff"/></svg><b>Creator</b><span>Studio</span></div>
-<div class="hicons"><span onclick="refresh()" style="cursor:pointer" title="Refresh">↻</span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 10-.7.7l.3.3v.8L20 21.5 21.5 20zm-6 0a4.5 4.5 0 110-9 4.5 4.5 0 010 9z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 002.5-2.5h-5A2.5 2.5 0 0012 22zm7-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a2.5 2.5 0 10-5 0v.7C6.6 5.4 5 7.9 5 11v5l-2 2v1h18v-1z"/></svg>
+<div class="hicons"><span onclick="openLogin()" style="cursor:pointer;font-size:24px;line-height:1">＋</span><span onclick="refresh()" style="cursor:pointer" title="Refresh">↻</span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 10-.7.7l.3.3v.8L20 21.5 21.5 20zm-6 0a4.5 4.5 0 110-9 4.5 4.5 0 010 9z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 002.5-2.5h-5A2.5 2.5 0 0012 22zm7-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a2.5 2.5 0 10-5 0v.7C6.6 5.4 5 7.9 5 11v5l-2 2v1h18v-1z"/></svg>
 <button id="accBtn" onclick="toggleAcc(event)">+</button></div>
 <div id="accMenu"><div id="accList"></div>
 <div class="acc" onclick="openLogin()"><div style="width:38px;height:38px;border-radius:50%;border:1px solid #555;display:grid;place-items:center;font-size:19px">＋</div>
@@ -62,7 +62,7 @@ canvas{width:100%;height:200px;display:block}
 <div class="big" id="subs">0</div><div class="muted">Total subscribers</div><div class="up" id="subsUp"></div></div>
 <div class="card"><h3>Latest published content</h3><p class="muted" id="latestTitle"></p>
 <img id="latestThumb" onclick="openVideo(0)" style="cursor:pointer" style="width:100%;border-radius:10px;margin:10px 0;aspect-ratio:16/9;object-fit:cover;background:#333;cursor:pointer">
-<table><tr><td>Views</td><td id="latestViews">…</td></tr>
+<table><tr><td>Ranking by views</td><td>1 of 10</td></tr><tr><td>Views</td><td id="latestViews">…</td></tr>
 <tr><td>Likes</td><td id="latestLikes">…</td></tr></table></div>
 <div class="card"><h3>Channel analytics</h3><p class="muted">Last 28 days</p>
 <table><tr><td>Watch time (hours)</td><td id="watch">…</td></tr>
@@ -75,6 +75,7 @@ canvas{width:100%;height:200px;display:block}
 <section class="page" id="page-content"><h1>Content</h1><div class="tabs" style="overflow-x:auto;white-space:nowrap"><a class="on">Videos</a><a>Shorts</a><a>Live</a><a>Posts</a><a>Playlists</a><a>Podcasts</a></div><div class="card" id="contentList"></div></section>
 
 <section class="page" id="page-analytics"><h1>Analytics</h1><div class="tabs" style="overflow-x:auto;white-space:nowrap"><a class="on">Overview</a><a>Content</a><a>Audience</a><a>Revenue</a><a>Trends</a></div>
+<div style="display:flex;gap:8px;margin-bottom:14px;overflow-x:auto"><span style="background:#f1f1f1;color:#0f0f0f;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600">All</span><span style="background:#272727;border-radius:8px;padding:7px 14px;font-size:13px">Videos</span><span style="background:#272727;border-radius:8px;padding:7px 14px;font-size:13px">Shorts</span><span style="background:#272727;border-radius:8px;padding:7px 14px;font-size:13px">Live</span><span style="background:#272727;border-radius:8px;padding:7px 14px;font-size:13px">Posts</span></div>
 <div class="card"><div class="muted">Views</div><div class="big" id="views2">…</div><div class="up" id="viewsUp"></div></div>
 <div class="card"><div class="muted">Watch time (hours)</div><div class="big" id="watch2">…</div></div>
 <div class="card"><div class="muted">Total subscribers</div><div class="big" id="subs2">…</div><div class="up" id="subsUp2"></div></div>
@@ -197,7 +198,7 @@ try{
   document.getElementById('subsUp2').textContent='Subscribers';
   document.getElementById('views').textContent=fmt(api.viewCount);
   count(document.getElementById('views2'),api.viewCount);
-  document.getElementById('viewsUp').textContent='Total views';
+  document.getElementById('viewsUp').textContent='↗ Total views';
   document.getElementById('watch').textContent='~'+fmt(api.viewCount*0.06);
   document.getElementById('watch2').textContent='~'+fmt(api.viewCount*0.06);
   const rev='~$'+fmt(api.viewCount*0.002);
@@ -227,11 +228,11 @@ x.clearRect(0,0,W,H);let seed=curSubs%997||7;const rnd=()=>{seed=(seed*110351524
 const pts=[];let v=0.3;for(let i=0;i<28;i++){v=Math.min(.95,Math.max(.08,v+(rnd()-.36)*.09));pts.push(v)}
 const px=i=>24+i*(W-40)/27,py=p=>H-20-p*(H-45);
 x.strokeStyle='#2e2e2e';for(let i=0;i<4;i++){x.beginPath();x.moveTo(20,20+i*(H-40)/3);x.lineTo(W-12,20+i*(H-40)/3);x.stroke()}
-const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(62,166,255,.4)');g.addColorStop(1,'rgba(62,166,255,0)');
+const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(167,139,250,.4)');g.addColorStop(1,'rgba(167,139,250,0)');
 x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
 x.lineTo(px(27),H-20);x.lineTo(px(0),H-20);x.closePath();x.fillStyle=g;x.fill();
 x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
-x.strokeStyle='#3ea6ff';x.lineWidth=3;x.lineJoin='round';x.stroke();}
+x.strokeStyle='#a78bfa';x.lineWidth=3;x.lineJoin='round';x.stroke();}
 
 let prevPage='dash';
 function backPage(){document.querySelectorAll('section.page').forEach(s=>s.classList.remove('on'));
