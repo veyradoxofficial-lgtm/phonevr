@@ -60,7 +60,7 @@ canvas{width:100%;height:200px;display:block}
 <div id="cname" style="font-size:18px;margin-top:10px">Channel</div><div class="muted" id="chandle">@channel</div>
 <div class="big" id="subs">0</div><div class="muted">Subscribers</div><div class="up" id="subsUp"></div></div>
 <div class="card"><h3>Latest video performance</h3><p class="muted" id="latestTitle"></p>
-<img id="latestThumb" style="width:100%;border-radius:10px;margin:10px 0;aspect-ratio:16/9;object-fit:cover;background:#333">
+<img id="latestThumb" onclick="openVideo(0)" style="cursor:pointer" style="width:100%;border-radius:10px;margin:10px 0;aspect-ratio:16/9;object-fit:cover;background:#333;cursor:pointer">
 <table><tr><td>Views</td><td id="latestViews">…</td></tr>
 <tr><td>Likes</td><td id="latestLikes">…</td></tr></table></div>
 <div class="card"><h3>Channel analytics</h3><p class="muted">Last 28 days</p>
@@ -88,6 +88,18 @@ canvas{width:100%;height:200px;display:block}
 <input id="goalIn" type="number" value="100000" style="background:#121212;border:1px solid #3a3a3a;color:#fff;border-radius:10px;padding:11px;width:140px">
 <button class="btn" style="width:auto;padding:11px 18px" onclick="setGoal()">Set</button>
 <div class="bar"><i id="goalBar" style="width:5%"></i></div><div id="goalTxt" class="muted"></div></div></section>
+<section class="page" id="page-video">
+<button onclick="backPage()" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:0 0 10px">←</button>
+<div id="vidPlayer" style="border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000"></div>
+<h2 id="vidTitle" style="font-size:18px;font-weight:500;line-height:1.4"></h2>
+<p class="muted" id="vidMeta"></p>
+<div class="card"><h3>Video analytics</h3>
+<table><tr><td>Views</td><td id="vidViews">…</td></tr>
+<tr><td>Likes</td><td id="vidLikes">…</td></tr>
+<tr><td>Watch time (hours)</td><td id="vidWatch">…</td></tr>
+<tr><td>Estimated revenue</td><td id="vidRev">…</td></tr></table></div>
+<div class="card"><h3>Description</h3><p class="muted" id="vidDesc" style="white-space:pre-wrap;font-size:13px"></p></div>
+</section>
 </main>
 
 <nav id="bottomNav" style="display:none">
@@ -187,9 +199,9 @@ try{
  if(items.length){const vidOf=it=>(it.guid||'').replace('yt:video:','');
   document.getElementById('latestTitle').textContent=items[0].title;
   document.getElementById('latestThumb').src=items[0].thumbnail;
-  const row=it=>'<div class="vid"><img class="thumb" src="'+it.thumbnail+'"><div style="flex:1;min-width:0"><b>'+it.title+'</b><span>'+new Date(it.pubDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' · <span class="rv" data-v="'+vidOf(it)+'">…</span> views</span></div></div>';
-  document.getElementById('vids').innerHTML=items.slice(0,5).map(row).join('');
-  document.getElementById('contentList').innerHTML=items.map(row).join('');
+  window._items=items;const row=(it,idx)=>'<div class="vid" style="cursor:pointer" onclick="openVideo('+idx+')"><img class="thumb" src="'+it.thumbnail+'"><div style="flex:1;min-width:0"><b>'+it.title+'</b><span>'+new Date(it.pubDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' · <span class="rv" data-v="'+vidOf(it)+'">…</span> views</span></div></div>';
+  document.getElementById('vids').innerHTML=items.slice(0,5).map((it,i)=>row(it,i)).join('');
+  document.getElementById('contentList').innerHTML=items.map((it,i)=>row(it,i)).join('');
   const st=await (await fetch('https://returnyoutubedislikeapi.com/votes?videoId='+vidOf(items[0]))).json();
   if(st.viewCount){document.getElementById('latestViews').textContent=fmt(st.viewCount);
    document.getElementById('latestLikes').textContent=fmt(st.likes);}
@@ -210,6 +222,28 @@ x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
 x.lineTo(px(27),H-20);x.lineTo(px(0),H-20);x.closePath();x.fillStyle=g;x.fill();
 x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
 x.strokeStyle='#3ea6ff';x.lineWidth=3;x.lineJoin='round';x.stroke();}
+
+let prevPage='dash';
+function backPage(){document.querySelectorAll('section.page').forEach(s=>s.classList.remove('on'));
+document.getElementById('page-'+prevPage).classList.add('on');
+document.getElementById('vidPlayer').innerHTML='';window.scrollTo(0,0);}
+async function openVideo(i){const it=(window._items||[])[i];if(!it)return;
+const cur=document.querySelector('section.page.on');prevPage=cur?cur.id.replace('page-',''):'dash';
+if(prevPage==='video')prevPage='dash';
+document.querySelectorAll('section.page').forEach(s=>s.classList.remove('on'));
+document.getElementById('page-video').classList.add('on');window.scrollTo(0,0);
+const vid=(it.guid||'').replace('yt:video:','');
+document.getElementById('vidPlayer').innerHTML='<iframe width="100%" height="100%" src="https://www.youtube.com/embed/'+vid+'" frameborder="0" allowfullscreen style="display:block"></iframe>';
+document.getElementById('vidTitle').textContent=it.title;
+document.getElementById('vidMeta').textContent=new Date(it.pubDate).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+const desc=(it.description||'').replace(/<[^>]+>/g,'').trim();
+document.getElementById('vidDesc').textContent=desc||'—';
+try{const st=await (await fetch('https://returnyoutubedislikeapi.com/votes?videoId='+vid)).json();
+document.getElementById('vidViews').textContent=fmt(st.viewCount)+' ✅ real';
+document.getElementById('vidLikes').textContent=fmt(st.likes)+' ✅ real';
+document.getElementById('vidWatch').textContent='~'+fmt(st.viewCount*0.06);
+document.getElementById('vidRev').textContent='~$'+fmt(st.viewCount*0.002);}catch(e){}}
+
 document.getElementById('link').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 let last=null;try{last=localStorage.getItem('lastChannel')}catch(e){}
 if(last)loadChannel(last);else document.getElementById('loginScreen').style.display='block';
