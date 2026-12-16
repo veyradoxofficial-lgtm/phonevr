@@ -65,11 +65,15 @@ canvas{width:100%;height:200px;display:block}
 <table><tr><td>Ranking by views</td><td>1 of 10</td></tr><tr><td>Views</td><td id="latestViews">…</td></tr>
 <tr><td>Likes</td><td id="latestLikes">…</td></tr></table></div>
 <div class="card"><h3>Channel analytics</h3><p class="muted">Last 28 days</p>
-<table><tr><td>Watch time (hours)</td><td id="watch">…</td></tr>
-<tr><td>Views</td><td id="views">…</td></tr>
-<tr><td>Estimated revenue</td><td id="rev">…</td></tr></table></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:14px">
+<div><div class="muted">Views</div><div style="font-size:21px;font-weight:600" id="views">…</div><div class="up">↗</div></div>
+<div><div class="muted">Watch time (hours)</div><div style="font-size:21px;font-weight:600" id="watch">…</div><div class="up">↗</div></div>
+<div><div class="muted">Subscribers</div><div style="font-size:21px;font-weight:600" id="subsDelta">…</div><div class="up">↗</div></div>
+<div><div class="muted">Estimated revenue</div><div style="font-size:21px;font-weight:600" id="rev">…</div><div class="up">↗</div></div>
+</div>
+<div style="margin-top:16px"><a onclick="go('analytics')" style="color:#065fd4;font-size:13px;font-weight:600;letter-spacing:.4px;cursor:pointer">GO TO ANALYTICS</a></div></div>
+<div class="card"><h3>Latest published content</h3><p class="muted">Recently published</p><div id="vids"><div style="margin-top:12px"><a onclick="go('content')" style="color:#065fd4;font-size:13px;font-weight:600;letter-spacing:.4px;cursor:pointer">GO TO CONTENT</a></div></div><div style="margin-top:12px"><a onclick="go('content')" style="color:#065fd4;font-size:13px;font-weight:600;letter-spacing:.4px;cursor:pointer">GO TO CONTENT</a></div></div>
 <div class="card"><h3>Latest comments</h3><p class="muted">Comments I haven't responded to</p><div id="dashComments"></div></div>
-<div class="card"><h3>Latest published content</h3><p class="muted">Recently published</p><div id="vids"></div></div>
 </section>
 
 <section class="page" id="page-content"><h1>Content</h1><div class="tabs" style="overflow-x:auto;white-space:nowrap"><a class="on">Videos</a><a>Shorts</a><a>Live</a><a>Posts</a><a>Playlists</a><a>Podcasts</a></div><div class="card" id="contentList"></div></section>
