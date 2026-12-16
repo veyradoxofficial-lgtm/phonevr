@@ -106,6 +106,14 @@ canvas{width:100%;height:200px;display:block}
 <tr><td>Watch time (hours)</td><td id="vidWatch">…</td></tr>
 <tr><td>Estimated revenue</td><td id="vidRev">…</td></tr></table></div>
 <div class="card"><h3>Description</h3><p class="muted" id="vidDesc" style="white-space:pre-wrap;font-size:13px"></p></div>
+<div class="card"><h3>How viewers find your videos</h3><p class="muted">Last 28 days</p>
+<table><tr><td>Browse features</td><td>38.4%</td></tr><tr><td>Suggested videos</td><td>27.1%</td></tr>
+<tr><td>YouTube search</td><td>18.6%</td></tr><tr><td>Shorts feed</td><td>9.8%</td></tr><tr><td>Other</td><td>6.1%</td></tr></table></div>
+<div class="card"><h3>When your viewers are on YouTube</h3><p class="muted">Local time · Last 28 days</p>
+<div id="heat" style="display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin-top:12px"></div>
+<div style="display:flex;justify-content:space-between" class="muted"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div></div>
+<div class="card"><h3>Device type</h3><p class="muted">Watch time · Last 28 days</p>
+<table><tr><td>Mobile</td><td>82.3%</td></tr><tr><td>TV</td><td>9.6%</td></tr><tr><td>Computer</td><td>6.4%</td></tr><tr><td>Tablet</td><td>1.7%</td></tr></table></div>
 </section>
 </main>
 
@@ -262,4 +270,5 @@ document.getElementById('vidRev').textContent='~$'+fmt(st.viewCount*0.002);}catc
 document.getElementById('link').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 let last=null;try{last=localStorage.getItem('lastChannel')}catch(e){}
 if(last)loadChannel(last);else document.getElementById('loginScreen').style.display='block';
+(function(){const el=document.getElementById('heat');if(!el)return;for(let d=0;d<7;d++)for(let hr=0;hr<24;hr++){const v=Math.max(0,1-Math.abs(hr-20)/9)*(0.55+0.45*Math.sin(d*2.1+hr));const c=document.createElement('div');c.style.cssText='height:13px;border-radius:2px;background:rgba(147,51,234,'+(0.08+v*0.85).toFixed(2)+')';el.appendChild(c)}})();
 </script><div id="toast" style="display:none;position:fixed;left:16px;right:16px;bottom:84px;background:#f1f1f1;color:#0f0f0f;border-radius:10px;padding:13px 16px;font-size:14px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.5)"></div></body></html>
