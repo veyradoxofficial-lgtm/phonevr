@@ -124,7 +124,7 @@ let curSubs=0,curLink='';
 function fmt(n){n=Math.round(n);if(n>=1e6)return(n/1e6).toFixed(2)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return n+''}
 function count(el,to){const t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/1200);
 el.textContent=fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-function handleOf(v){const m=(v||'').match(/@([\w.\-]+)/);return m?m[1]:(v||'')}
+function handleOf(v){v=v||'';let m=v.match(/@([\w.\-]+)/);if(m)return m[1];m=v.match(/\/(?:c|user)\/([\w.\-]+)/);if(m)return m[1];return v.replace(/^https?:\/\//,'').split('/')[0]}
 function getAccs(){try{return JSON.parse(localStorage.getItem('channels')||'[]')}catch(e){return[]}}
 function saveAccs(a){try{localStorage.setItem('channels',JSON.stringify(a))}catch(e){}}
 function openLogin(){document.getElementById('accMenu').style.display='none';
@@ -220,7 +220,7 @@ try{
    document.querySelectorAll('.rv[data-v="'+vidOf(it)+'"]').forEach(e=>e.textContent=fmt(s2.viewCount));
   }catch(e){}});
   drawChart(items.length);}
-}catch(e){console.log(e)}
+}catch(e){console.log(e);const t=document.getElementById('toast');t.textContent='Data load nahi hua — link check karke refresh karo';t.style.display='block';setTimeout(()=>t.style.display='none',4500);}
 }
 function drawChart(n){const c=document.getElementById('chart'),x=c.getContext('2d'),W=c.width,H=c.height;
 x.clearRect(0,0,W,H);let seed=curSubs%997||7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
@@ -257,4 +257,4 @@ document.getElementById('vidRev').textContent='~$'+fmt(st.viewCount*0.002);}catc
 document.getElementById('link').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 let last=null;try{last=localStorage.getItem('lastChannel')}catch(e){}
 if(last)loadChannel(last);else document.getElementById('loginScreen').style.display='block';
-</script></body></html>
+</script><div id="toast" style="display:none;position:fixed;left:16px;right:16px;bottom:84px;background:#f1f1f1;color:#0f0f0f;border-radius:10px;padding:13px 16px;font-size:14px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.5)"></div></body></html>
