@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Studio — Motivation Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f0f12;color:#f1f1f1;font-family:Roboto,system-ui,sans-serif}
+header{height:60px;background:#1a1a1f;border-bottom:1px solid #2c2c33;display:flex;align-items:center;gap:14px;padding:0 18px;position:sticky;top:0;z-index:9}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ff3b30,#ff7a18);display:grid;place-items:center;font-weight:900;font-size:19px}
+header b{font-size:18px}header span{color:#9a9aa5;font-size:12px;display:block}
+.pill{margin-left:auto;background:#2a2118;color:#ffb020;border:1px solid #5a4318;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+.card{background:#1a1a1f;border:1px solid #2c2c33;border-radius:16px;padding:20px}
+#paste{display:flex;gap:10px;flex-wrap:wrap}#paste input{flex:1;min-width:240px;background:#0f0f12;border:1px solid #3a3a44;color:#fff;border-radius:12px;padding:14px 16px;font-size:15px;outline:none}
+#paste button{background:#ff3b30;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-weight:800;font-size:15px;cursor:pointer}
+h1{font-size:26px;margin:26px 0 4px}.sub{color:#9a9aa5;margin:0 0 18px}
+.chan{display:flex;gap:16px;align-items:center}.chan img{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#333}
+.chan h2{margin:0;font-size:24px}.chan p{margin:4px 0 0;color:#9a9aa5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.stat .label{color:#9a9aa5;font-size:13px}.stat .num{font-size:32px;font-weight:800;margin:6px 0 2px}
+.up{color:#2ecc71;font-size:13px;font-weight:700}
+canvas{width:100%;height:260px;display:block}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}@media(max-width:760px){.row{grid-template-columns:1fr}}
+.vid{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #2c2c33}.vid:last-child{border:0}
+.thumb{width:104px;height:60px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:24px}
+.vid b{font-size:14px;display:block}.vid span{color:#9a9aa5;font-size:12px}
+.bar{height:12px;background:#2c2c33;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3b30,#ffb020);border-radius:99px}
+.goal input{width:110px;background:#0f0f12;border:1px solid #3a3a44;color:#fff;border-radius:8px;padding:8px}
+.note{color:#777784;font-size:12px;margin-top:18px;text-align:center}
+#dash{display:none}
+</style></head><body>
+<header><div class="logo">▶</div><div><b>Creator Studio</b><span>Motivation Dashboard</span></div><div class="pill">DEMO DATA</div></header>
+<main>
+<div class="card"><b>Apne channel ka link paste kar bhai 👇</b>
+<p style="color:#9a9aa5;margin:6px 0 14px">Koi bhi YouTube channel link daal — tera studio khul jayega. Ye motivation ke liye hai, numbers demo hain, asli YouTube data nahi.</p>
+<div id="paste"><input id="link" placeholder="https://youtube.com/@yourchannel"><button onclick="openStudio()">Studio Kholo 🚀</button></div></div>
+
+<div id="dash">
+<h1>Channel dashboard</h1><p class="sub">Last 28 din · aise hi lagega jab asli me hoga 🔥</p>
+<div class="card chan"><img id="avatar" alt=""><div><h2 id="cname">Channel</h2><p id="chandle">@channel</p></div>
+<div style="margin-left:auto;text-align:right"><div class="label" style="color:#9a9aa5;font-size:13px">Subscribers</div><div id="subs" style="font-size:34px;font-weight:800">0</div><div class="up" id="subsUp"></div></div></div>
+
+<div class="grid">
+<div class="card stat"><div class="label">Views</div><div class="num" id="views"></div><div class="up" id="viewsUp"></div></div>
+<div class="card stat"><div class="label">Watch time (hours)</div><div class="num" id="watch"></div><div class="up" id="watchUp"></div></div>
+<div class="card stat"><div class="label">Estimated revenue</div><div class="num" id="rev"></div><div class="up" id="revUp"></div></div>
+<div class="card stat"><div class="label">Impressions CTR</div><div class="num" id="ctr"></div><div class="up">▲ upar ja raha hai</div></div>
+</div>
+
+<div class="row">
+<div class="card"><b>Views — last 28 days</b><canvas id="chart" width="720" height="260"></canvas></div>
+<div class="card goal"><b>🎯 Tera Goal</b>
+<p style="color:#9a9aa5;font-size:13px">Kitne subscribers ka target hai?</p>
+<input id="goalIn" type="number" value="100000"> <button onclick="setGoal()" style="background:#ff3b30;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer">Set</button>
+<div class="bar"><i id="goalBar" style="width:10%"></i></div>
+<div id="goalTxt" style="font-size:13px;color:#c9c9d2"></div>
+<p style="font-size:14px;margin-top:16px">💪 <i>"Har bade channel ne zero se shuru kiya tha. Tu bas rukna mat."</i></p></div>
+</div>
+
+<div class="card" style="margin-top:14px"><b>Top content — last 28 days</b><div id="vids"></div></div>
+<p class="note">Ye ek motivation demo dashboard hai — YouTube se affiliated nahi, numbers asli nahi hain.</p>
+</div></main>
+<script>
+let seed=7,curSubs=0;
+function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+function fmt(n){if(n>=1e6)return(n/1e6).toFixed(2)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return Math.round(n)+''}
+function count(el,to,pre='',suf=''){const t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/1400);
+el.textContent=pre+fmt(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function setGoal(){const g=+document.getElementById('goalIn').value||100000;
+const pc=Math.min(100,curSubs/g*100);document.getElementById('goalBar').style.width=Math.max(2,pc)+'%';
+document.getElementById('goalTxt').textContent=fmt(curSubs)+' / '+fmt(g)+' subscribers ('+pc.toFixed(1)+'%) — bas '+fmt(Math.max(0,g-curSubs))+' aur bhai 🔥';}
+function openStudio(){const v=document.getElementById('link').value.trim();
+let handle='yourchannel';const m=v.match(/@([\w.\-]+)/);if(m)handle=m[1];
+else{const m2=v.match(/channel\/([\w\-]+)/);if(m2)handle=m2[1];else if(v)handle=v.replace(/^https?:\/\//,'').split('/')[0];}
+seed=0;for(const c of handle)seed+=c.charCodeAt(0)*31;seed=seed||7;
+document.getElementById('dash').style.display='block';
+document.getElementById('cname').textContent=handle.replace(/[-_.]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+document.getElementById('chandle').textContent='@'+handle;
+const av=document.getElementById('avatar');
+av.src='https://unavatar.io/youtube/'+encodeURIComponent(handle);
+av.onerror=()=>{av.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="152" height="152"><rect width="152" height="152" fill="#ff3b30"/><text x="76" y="98" font-size="72" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">'+handle[0].toUpperCase()+'</text></svg>')};
+curSubs=Math.round(4000+rnd()*900000);
+const views=Math.round(curSubs*(6+rnd()*14)),watch=Math.round(views*(0.05+rnd()*0.08)),rev=Math.round(views*(0.004+rnd()*0.01));
+count(document.getElementById('subs'),curSubs);
+document.getElementById('subsUp').textContent='▲ +'+fmt(curSubs*0.04)+' last 28 days';
+count(document.getElementById('views'),views);document.getElementById('viewsUp').textContent='▲ '+(18+rnd()*60|0)+'% zyada pichhle mahine se';
+count(document.getElementById('watch'),watch);document.getElementById('watchUp').textContent='▲ '+(12+rnd()*45|0)+'% zyada';
+count(document.getElementById('rev'),rev,'$');document.getElementById('revUp').textContent='▲ '+(20+rnd()*70|0)+'% zyada';
+document.getElementById('ctr').textContent=(6+rnd()*7).toFixed(1)+'%';
+const titles=['Maine 30 Din Me Ye Karke Dikhaya 😱','Nobody Told You This Secret…','Day 1 vs Day 100 — Shocking Result','Ye Galti Mat Karna!','100 Hours Challenge — Full Video'];
+const grads=['linear-gradient(135deg,#ff3b30,#ff7a18)','linear-gradient(135deg,#7b2ff7,#00c6ff)','linear-gradient(135deg,#11998e,#38ef7d)','linear-gradient(135deg,#fc4a1a,#f7b733)','linear-gradient(135deg,#232526,#414345)'];
+document.getElementById('vids').innerHTML=titles.map((t,i)=>'<div class="vid"><div class="thumb" style="background:'+grads[i]+'">▶</div><div><b>'+t+'</b><span>'+fmt(views*(0.32-i*0.05))+' views · CTR '+(7+rnd()*6).toFixed(1)+'%</span></div><div style="margin-left:auto" class="up">▲</div></div>').join('');
+drawChart();setGoal();
+document.getElementById('dash').scrollIntoView({behavior:'smooth'});}
+function drawChart(){const c=document.getElementById('chart'),x=c.getContext('2d'),W=c.width,H=c.height;
+x.clearRect(0,0,W,H);const pts=[];let v=0.25;
+for(let i=0;i<28;i++){v=Math.min(0.95,Math.max(0.08,v+(rnd()-0.36)*0.09));pts.push(v)}
+const px=i=>30+i*(W-50)/27,py=p=>H-25-p*(H-55);
+x.strokeStyle='#2c2c33';for(let i=0;i<4;i++){x.beginPath();x.moveTo(25,25+i*(H-50)/3);x.lineTo(W-15,25+i*(H-50)/3);x.stroke()}
+const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,59,48,.45)');g.addColorStop(1,'rgba(255,59,48,0)');
+x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
+x.lineTo(px(27),H-25);x.lineTo(px(0),H-25);x.closePath();x.fillStyle=g;x.fill();
+x.beginPath();pts.forEach((p,i)=>i?x.lineTo(px(i),py(p)):x.moveTo(px(i),py(p)));
+x.strokeStyle='#ff3b30';x.lineWidth=3;x.lineJoin='round';x.stroke();
+x.fillStyle='#fff';x.beginPath();x.arc(px(27),py(pts[27]),5,0,7);x.fill();}
+document.getElementById('link').addEventListener('keydown',e=>{if(e.key==='Enter')openStudio()});
+</script></body></html>
