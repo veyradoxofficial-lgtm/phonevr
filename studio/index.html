@@ -41,17 +41,17 @@ canvas{width:100%;height:200px;display:block}
 .spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .bar{height:10px;background:#303030;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff0000,#ff7a18)}
 </style></head><body>
-<header><div class="logo"><div class="play">▶</div><b>Creator</b><span>Studio</span></div>
+<header><div class="logo"><svg width="32" height="23" viewBox="0 0 32 23"><rect width="32" height="23" rx="6" fill="#ff0000"/><path d="M13 6.5v10l9-5z" fill="#fff"/></svg><b>Creator</b><span>Studio</span></div>
 <div class="hicons"><span onclick="refresh()" style="cursor:pointer" title="Refresh">↻</span><span>🔍</span><span>🔔</span>
 <button id="accBtn" onclick="toggleAcc(event)">+</button></div>
 <div id="accMenu"><div id="accList"></div>
 <div class="acc" onclick="openLogin()"><div style="width:38px;height:38px;border-radius:50%;border:1px solid #555;display:grid;place-items:center;font-size:19px">＋</div>
-<div><b style="font-size:14px">Add account</b><div class="muted">Dusra channel jodo</div></div></div></div>
+<div><b style="font-size:14px">Add account</b></div></div></div>
 </header>
 <div id="refreshBar"><span class="spin">↻</span> Refreshing…</div>
 
-<div id="loginScreen" style="display:none"><div class="play">▶</div>
-<h2>Welcome to Studio</h2><p class="muted" style="font-size:14px">Apne channel ka studio kholne ke liye sign in karo</p>
+<div id="loginScreen" style="display:none"><svg width="32" height="23" viewBox="0 0 32 23"><rect width="32" height="23" rx="6" fill="#ff0000"/><path d="M13 6.5v10l9-5z" fill="#fff"/></svg>
+<h2>Welcome to Studio</h2><p class="muted" style="font-size:14px">Sign in to open your channel studio</p>
 <button class="btn" style="max-width:320px;margin-top:22px" onclick="openLogin()">Sign in</button></div>
 
 <main id="app" style="display:none">
@@ -83,7 +83,7 @@ canvas{width:100%;height:200px;display:block}
 <section class="page" id="page-earn"><h1>Earn</h1>
 <div class="card"><h3>Estimated revenue</h3><p class="muted">Last 28 days</p>
 <div class="big" id="rev2">…</div><div class="up" id="revUp"></div>
-<p class="muted" style="margin-top:12px">Asli revenue sirf channel owner ko dikhta hai — ye public views se andaaz hai.</p></div>
+<p class="muted" style="margin-top:12px">Estimated from public views.</p></div>
 <div class="card"><h3>🎯 My Goal</h3><p class="muted">Subscriber target</p>
 <input id="goalIn" type="number" value="100000" style="background:#121212;border:1px solid #3a3a3a;color:#fff;border-radius:10px;padding:11px;width:140px">
 <button class="btn" style="width:auto;padding:11px 18px" onclick="setGoal()">Set</button>
@@ -111,7 +111,7 @@ canvas{width:100%;height:200px;display:block}
 </nav>
 
 <div class="modal" id="loginModal"><div class="sheet">
-<h2>Sign in</h2><p class="muted">Apne YouTube channel ka link paste karo</p>
+<h2>Sign in</h2><p class="muted">Paste your channel link</p>
 <input id="link" placeholder="https://youtube.com/@yourchannel">
 <button class="btn" onclick="doLogin()">Continue</button>
 <button class="ghost" onclick="closeLogin()">Cancel</button>
@@ -171,28 +171,40 @@ const comms=[['RahulKumar','Bhai ye video dekh ke motivation mil gaya 🔥'],['S
 document.getElementById('commentList').innerHTML=comms.map(c=>'<div class="vid"><div class="thumb" style="width:42px;height:42px;border-radius:50%;background:#7b2ff7;display:grid;place-items:center;font-weight:800">'+c[0][0]+'</div><div><b>@'+c[0]+' <span>· 2 hours ago</span></b><span style="color:#e5e5e5;font-size:13.5px">'+c[1]+'</span></div></div>').join('');
 try{
  let cid=null;const m=link.match(/channel\/(UC[\w-]+)/);if(m)cid=m[1];
- if(!cid){const html=await (await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.youtube.com/@'+handle))).text();
-  const ids=html.match(/UC[A-Za-z0-9_-]{22}/g)||[];const freq={};ids.forEach(i=>freq[i]=(freq[i]||0)+1);
-  cid=Object.keys(freq).sort((x,y)=>freq[y]-freq[x])[0];
-  const avm=html.match(/yt3\.googleusercontent\.com\/[A-Za-z0-9_=\-]+/);
-  if(avm)av.src='https://'+avm[0];
-  const ti=html.match(/<title>([^<]+) - YouTube<\/title>/);
-  if(ti)document.getElementById('cname').textContent=ti[1];}
+ try{cid=cid||localStorage.getItem('cid_'+handle)}catch(e){}
+ if(!cid){
+  document.getElementById('subsUp').textContent='Loading real data…';
+  const proxies=[
+   'https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.youtube.com/@'+handle),
+   'https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.youtube.com/@'+handle+'?hl=en'),
+   'https://corsproxy.io/?url='+encodeURIComponent('https://www.youtube.com/@'+handle)];
+  for(const px of proxies){try{
+   const html=await (await fetch(px)).text();
+   const ids=html.match(/UC[A-Za-z0-9_-]{22}/g)||[];const freq={};ids.forEach(i=>freq[i]=(freq[i]||0)+1);
+   cid=Object.keys(freq).sort((x,y)=>freq[y]-freq[x])[0];
+   if(cid){const avm=html.match(/yt3\.googleusercontent\.com\/[A-Za-z0-9_=\-]+/);
+    if(avm)av.src='https://'+avm[0];
+    const ti=html.match(/<title>([^<]+) - YouTube<\/title>/);
+    if(ti)document.getElementById('cname').textContent=ti[1];
+    break;}
+  }catch(e){}}
+  if(cid){try{localStorage.setItem('cid_'+handle,cid)}catch(e){}}
+ }
  if(!cid)throw 0;
  const sc=await (await fetch('https://api.socialcounts.org/youtube-live-subscriber-count/'+cid)).json();
  const api=sc.counters&&sc.counters.api;
  if(api){curSubs=api.subscriberCount;
   count(document.getElementById('subs'),curSubs);count(document.getElementById('subs2'),curSubs);
-  document.getElementById('subsUp').textContent='✅ Real · '+api.videoCount+' videos';
-  document.getElementById('subsUp2').textContent='✅ Real subscribers';
+  document.getElementById('subsUp').textContent=''+api.videoCount+' videos';
+  document.getElementById('subsUp2').textContent='Subscribers';
   document.getElementById('views').textContent=fmt(api.viewCount);
   count(document.getElementById('views2'),api.viewCount);
-  document.getElementById('viewsUp').textContent='✅ Total real views';
+  document.getElementById('viewsUp').textContent='Total views';
   document.getElementById('watch').textContent='~'+fmt(api.viewCount*0.06);
   document.getElementById('watch2').textContent='~'+fmt(api.viewCount*0.06);
   const rev='~$'+fmt(api.viewCount*0.002);
   document.getElementById('rev').textContent=rev;document.getElementById('rev2').textContent=rev;
-  document.getElementById('revUp').textContent='Public views se andaaz';
+  document.getElementById('revUp').textContent='Estimated';
   setGoal();}
  const rss=await (await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id='+cid))).json();
  const items=(rss.items||[]).slice(0,12);
@@ -239,8 +251,8 @@ document.getElementById('vidMeta').textContent=new Date(it.pubDate).toLocaleDate
 const desc=(it.description||'').replace(/<[^>]+>/g,'').trim();
 document.getElementById('vidDesc').textContent=desc||'—';
 try{const st=await (await fetch('https://returnyoutubedislikeapi.com/votes?videoId='+vid)).json();
-document.getElementById('vidViews').textContent=fmt(st.viewCount)+' ✅ real';
-document.getElementById('vidLikes').textContent=fmt(st.likes)+' ✅ real';
+document.getElementById('vidViews').textContent=fmt(st.viewCount)+' ';
+document.getElementById('vidLikes').textContent=fmt(st.likes)+' ';
 document.getElementById('vidWatch').textContent='~'+fmt(st.viewCount*0.06);
 document.getElementById('vidRev').textContent='~$'+fmt(st.viewCount*0.002);}catch(e){}}
 
