@@ -173,21 +173,14 @@ try{
  let cid=null;const m=link.match(/channel\/(UC[\w-]+)/);if(m)cid=m[1];
  try{cid=cid||localStorage.getItem('cid_'+handle)}catch(e){}
  if(!cid){
-  document.getElementById('subsUp').textContent='Loading real data…';
-  const proxies=[
-   'https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.youtube.com/@'+handle),
-   'https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.youtube.com/@'+handle+'?hl=en'),
-   'https://corsproxy.io/?url='+encodeURIComponent('https://www.youtube.com/@'+handle)];
-  for(const px of proxies){try{
-   const html=await (await fetch(px)).text();
-   const ids=html.match(/UC[A-Za-z0-9_-]{22}/g)||[];const freq={};ids.forEach(i=>freq[i]=(freq[i]||0)+1);
-   cid=Object.keys(freq).sort((x,y)=>freq[y]-freq[x])[0];
-   if(cid){const avm=html.match(/yt3\.googleusercontent\.com\/[A-Za-z0-9_=\-]+/);
-    if(avm)av.src='https://'+avm[0];
-    const ti=html.match(/<title>([^<]+) - YouTube<\/title>/);
-    if(ti)document.getElementById('cname').textContent=ti[1];
-    break;}
-  }catch(e){}}
+  document.getElementById('subsUp').textContent='Loading…';
+  try{
+   const sr=await (await fetch('https://api.socialcounts.org/youtube-live-subscriber-count/search/'+encodeURIComponent(handle))).json();
+   const hit=(sr.items||[]).find(i=>(i.handle||'').toLowerCase()==='@'+handle.toLowerCase())||(sr.items||[])[0];
+   if(hit){cid=hit.id;
+    if(hit.pfp)av.src=hit.pfp.replace('s88-','s240-');
+    if(hit.title)document.getElementById('cname').textContent=hit.title;}
+  }catch(e){}
   if(cid){try{localStorage.setItem('cid_'+handle,cid)}catch(e){}}
  }
  if(!cid)throw 0;
