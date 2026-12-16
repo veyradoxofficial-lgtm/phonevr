@@ -1,0 +1,1 @@
+{"name": "Creator Studio", "short_name": "Creator Studio", "start_url": ".", "display": "standalone", "background_color": "#f9f9f9", "theme_color": "#ffffff", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
